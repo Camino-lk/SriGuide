@@ -10,6 +10,7 @@ articleImage: /img/guides/og-images/es/getting-around.jpg
 
 import VerifiedBox from "../../../components/misc/VerifiedBox.astro";
 import AppCards from "../../../components/Guides/AppCards.astro";
+import CustomAccordion from "../../../components/Guides/CustomAccordion.astro";
 
 <VerifiedBox username="Dilshan-H" datePublished={frontmatter.datePublished} />
 
@@ -67,8 +68,8 @@ En las zonas montañosas, los precios pueden ser más altos debido al terreno es
 
 **Presta atención a:**
 
-- «_Su hotel está cerrado o se ha cambiado de ubicación_» — Llama antes para confirmarlo si no estás seguro.
-- Detours a tiendas de joyas o de recuerdos — Recházalos de forma educada pero firme.
+- «_Su hotel está cerrado o se ha cambiado de ubicación_» - Llama antes para confirmarlo si no estás seguro.
+- Detours a tiendas de joyas o de recuerdos - Recházalos de forma educada pero firme.
 - Tarifas de taxi calculadas **por persona** en lugar de por viaje: acláralo siempre desde el principio.
 - Algunos taxis tienen taxímetros que muestran el precio. Pregúntales si lo están utilizando (si es necesario).
 
@@ -80,9 +81,9 @@ Así puedes buscar taxis y tener una idea de si su precio es demasiado alto.
 ## Transporte público
 
 El transporte público es la forma más económica de viajar, aunque puede resultar incómodo si llevas mucho equipaje (especialmente en los autobuses).
-Además, en las zonas rurales los servicios pueden ser poco frecuentes.
+Además, en las zonas rurales los servicios pueden ser poco frecuentes. Se incluyen las siguientes opciones principales.
 
-### Autobuses
+<CustomAccordion title="Autobuses" icon="bus" group="public-transport" labelClosed="Leer más" labelOpen="Mostrar menos">
 
 **Ideal para:** Viajeros con un presupuesto ajustado, viajes cortos, inmersión cultural  
 **No recomendado si:** Llevas equipaje pesado o te mareas fácilmente
@@ -146,22 +147,26 @@ Los autobuses de lujo disponen de aire acondicionado y ofrecen un viaje más có
 | Colombo → Galle | 2–4 horas           |
 | Kandy → Ella    | 4–5 horas           |
 
-### Trenes
+</CustomAccordion>
+
+<CustomAccordion title="Trenes" icon="train" group="public-transport" labelClosed="Leer más" labelOpen="Mostrar menos">
 
 Los trenes son otra opción económica, aunque la red es más limitada que la de los autobuses.
 Lo que les falta en cobertura, lo compensan con los paisajes.
-¡Las rutas por las zonas montañosas de Sri Lanka, en particular, se consideran uno de los **viajes en tren más bonitos** del mundo!
+¡Las rutas por las zonas montañosas de Sri Lanka, en particular, se consideran uno de los [**viajes en tren más bonitos del mundo**](https://www.lonelyplanet.com/articles/worlds-most-amazing-train-journeys)!
+
+![Trenes en Sri Lanka](../../../assets/images/guides/getting-around/Trains.avif)
 
 **Tipos de trenes (Información útil):**
 
 - **Slow Trains (Trenes lentos)**: paran en la mayoría de las estaciones, ideales para trayectos cortos.
 - **Express Trains (Trenes expresos)**: menos paradas y tiempos de viaje más cortos.
-- **Night Mail** — Servicio nocturno, útil para recorrer largas distancias mientras duermes. (Opta por asientos o vagones reservados; evita la tercera clase por motivos de seguridad)
-- **Intercity** — Trenes más rápidos, menos paradas, rutas limitadas.
+- **Night Mail**: Servicio nocturno, útil para recorrer largas distancias mientras duermes. (Opta por asientos o vagones reservados; evita la tercera clase por motivos de seguridad)
+- **Intercity**: Trenes más rápidos, menos paradas, rutas limitadas.
 
 **Lo que debes saber antes de viajar:**
 
-- Los billetes solo son válidos el día de su fecha de emisión y para un único trayecto de ida. Guarda bien tu billete: se realizan controles durante el trayecto y te lo recogerán al llegar a tu destino.
+- Los billetes solo son válidos **el día de su fecha de emisión** y para un **único trayecto de ida**. Guarda bien tu billete: se realizan controles durante el trayecto y te lo recogerán al llegar a tu destino.
 - Los trenes disponen de servicios a bordo. Hay agua disponible, pero es recomendable llevar pañuelos de papel.
 - Mantén tus pertenencias siempre cerca. Si guardas las maletas en las rejillas superiores, estate atento.
 - Avoid rush hours if you can: **6:00–8:00** and **15:00–18:00** tend to be the most crowded.
@@ -296,6 +301,8 @@ Ten en cuenta que las reservas de asiento son diferentes de los billetes normale
 Es posible que tengas que hacer cola para comprar los billetes en la estación. Así que llega a la estación un poco antes.
 
 ◻ **A través de tu hotel o pensión:** Muchos hostales pueden encargarse de reservar asientos o entradas por un costo adicional.
+
+</CustomAccordion>
 
 ## Alquiler de vehículos
 

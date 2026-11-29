@@ -1,0 +1,218 @@
+---
+/*
+ * Props:
+ *   title (required) — Title of the accordion section
+ *   icon (optional) — Icon to display in the accordion header ("bus" or "train", default: "bus")
+ *   group (optional) — Name of the accordion group (default: "accordion")
+ *   open (optional) — Whether the accordion is open by default (default: false)
+ *   labelClosed (optional) — Label for the closed state (default: "Read more")
+ *   labelOpen (optional) — Label for the open state (default: "Show less")
+ */
+
+interface Props {
+  title: string;
+  icon?: "bus" | "train";
+  group?: string;
+  open?: boolean;
+  labelClosed?: string;
+  labelOpen?: string;
+}
+
+const {
+  title,
+  icon = "bus",
+  group = "accordion",
+  open = false,
+  labelClosed = "Read more",
+  labelOpen = "Show less",
+} = Astro.props;
+
+const icons = {
+  bus: `
+    <path d="M4 17V7.5C4 5 5.8 4 8 4h8c2.2 0 4 1 4 3.5V17H4Z"
+      stroke-linejoin="round"/>
+    <path d="M4 11h16M7 11V7h10v4"
+      stroke-linejoin="round"/>
+    <path d="M7 17v2M17 17v2"
+      stroke-linecap="round"/>
+    <path d="M4 15h16"
+      stroke-linecap="round"/>
+    <circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/>
+    <circle cx="16" cy="14" r="1" fill="currentColor" stroke="none"/>
+    <path d="M3 8h1M20 8h1"
+      stroke-linecap="round"/>
+  `,
+
+  train: `
+    <rect x="5" y="2.5" width="14" height="16" rx="4"
+      stroke-linejoin="round"/>
+    <path d="M5 11h14M8 6.5h3M13 6.5h3"
+      stroke-linecap="round"/>
+    <path d="M8 15h.01M16 15h.01"
+      stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m8 18.5-3 3M16 18.5l3 3"
+      stroke-linecap="round"/>
+    <path d="M9 21.5h6"
+      stroke-linecap="round"/>
+  `,
+};
+---
+
+<details class="ca-accordion" name={group} open={open}>
+  <summary class="not-content">
+    <span class="ca-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        set:html={icons[icon]}
+      />
+    </span>
+
+    <h3 class="ca-title">{title}</h3>
+
+    <span class="ca-action" aria-hidden="true">
+      <span class="ca-label ca-label-closed">{labelClosed}</span>
+      <span class="ca-label ca-label-open">{labelOpen}</span>
+      <svg
+        class="ca-chevron"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </span>
+  </summary>
+
+  <div class="ca-content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .ca-accordion {
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    border-radius: 0.75rem;
+    margin-block: 1rem;
+    overflow: hidden;
+  }
+  .ca-accordion[open] {
+    border-color: var(--sl-color-accent);
+  }
+
+  .ca-accordion > summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .ca-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ca-accordion > summary::marker,
+  .ca-accordion > summary::before,
+  .ca-accordion > summary::after {
+    content: none;
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: -2px;
+  }
+
+  .ca-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem; /* square-ish shape */
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    border: 1px solid var(--sl-color-hairline);
+  }
+  .ca-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .ca-title {
+    flex: 1;
+    margin: 0;
+    font-size: var(--sl-text-h3);
+    line-height: var(--sl-line-height-headings);
+    color: var(--sl-color-white);
+  }
+
+  .ca-action {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .ca-chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+  .ca-accordion[open] .ca-chevron {
+    transform: rotate(180deg);
+  }
+
+  .ca-label-open {
+    display: none;
+  }
+  .ca-accordion[open] .ca-label-open {
+    display: inline;
+  }
+  .ca-accordion[open] .ca-label-closed {
+    display: none;
+  }
+
+  .ca-content {
+    padding: 0.5rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  @media (max-width: 50em) {
+    .ca-label {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // handle toggle & scroll into view
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const details = e.target as HTMLDetailsElement;
+      if (!details.classList?.contains("ca-accordion") || !details.open) return;
+
+      const summary = details.querySelector("summary");
+      if (!summary) return;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      summary.scrollIntoView({
+        block: "start",
+        behavior: reduce ? "auto" : "smooth",
+      });
+    },
+    true,
+  );
+</script>
