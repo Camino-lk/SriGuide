@@ -12,6 +12,7 @@ articleImage: /img/guides/og-images/en/getting-around.jpg
 
 import VerifiedBox from "../../components/misc/VerifiedBox.astro";
 import AppCards from "../../components/Guides/AppCards.astro";
+import CustomAccordion from "../../components/Guides/CustomAccordion.astro";
 
 <VerifiedBox username="Dilshan-H" datePublished={frontmatter.datePublished} />
 
@@ -63,14 +64,14 @@ Exercise caution when discussing app prices or arranging pickups in public.
 Regular taxis and tuk-tuks are widely available but may come at slightly higher prices than app-based rides.
 Drivers sometimes quote inflated fares, so **always agree on a price before getting in**.
 Ask a local or your guesthouse what a fair fare is for your route before negotiating.
-If the quoted price seems too high, walk away — there's always another tuk-tuk nearby.
+If the quoted price seems too high, walk away. There's always another tuk-tuk nearby.
 In hill country areas, expect higher prices due to steep terrain and increased fuel consumption.
 
 **Watch out for:**
 
-- _"Your hotel is closed/moved"_ — Call ahead to confirm if you're unsure.
-- Detours to gem shops or souvenir stores — Politely but firmly decline.
-- Fares quoted **per person** rather than per ride — Always clarify upfront.
+- _"Your hotel is closed/moved"_ - Call ahead to confirm if you're unsure.
+- Detours to gem shops or souvenir stores - Politely but firmly decline.
+- Fares quoted **per person** rather than per ride - Always clarify upfront.
 - Some taxis have meters that show the price. Ask them whether they're using it (if needed).
 
 :::tip[A small hack]
@@ -81,12 +82,12 @@ Then you can look for taxis and get an idea about whether the price is too high.
 ## Public Transport
 
 Public transport is the most affordable way to get around, though it can be inconvenient if you have heavy luggage (specially in busses).
-And services may be infrequent in rural areas.
+And services may be infrequent in rural areas. The following are the main options.
 
-### Buses
+<CustomAccordion title="Buses" icon="bus" group="public-transport">
 
 **Best For:** Budget travelers, short distances, cultural immersion  
-**Avoid If:** Carrying heavy luggage, prone to motion sickness
+ **Avoid If:** Carrying heavy luggage, prone to motion sickness
 
 Buses cover an extensive network across the island to travel between towns and cities.
 There are two operators: **Private** and **SLTB (CTB)**. Fares are standardized and identical between the two.
@@ -94,7 +95,7 @@ There are two operators: **Private** and **SLTB (CTB)**. Fares are standardized 
 ![Bus types and sample tickets](../../assets/images/guides/getting-around/Bus-Facts.avif)
 
 Private buses also offer **Semi-Luxury** and **Luxury** categories at a higher price.
-Semi-luxury buses are similar to regular buses — no A/C, though slightly nicer in terms of decor and tend to be less crowded
+Semi-luxury buses are similar to regular buses. Not air-conditioned, though slightly nicer in terms of decor and tend to be less crowded
 since most locals opt for regular buses unless necessary.
 Luxury buses have air conditioning and offer more comfortable ride.
 
@@ -147,22 +148,26 @@ Luxury buses have air conditioning and offer more comfortable ride.
 | Colombo → Galle | 2–4 hours        |
 | Kandy → Ella    | 4–5 hours        |
 
-### Trains
+</CustomAccordion>
+
+<CustomAccordion title="Trains" icon="train" group="public-transport">
 
 Trains are another affordable option, though the network is more limited than buses.
 What they lack in coverage, they more than make up for in scenery.
-Sri Lanka's hill country routes in particular are considered among the **most beautiful rail journeys** in the world!
+Sri Lanka's hill country routes in particular are considered among the [**most beautiful rail journeys in the world**](https://www.lonelyplanet.com/articles/worlds-most-amazing-train-journeys)!
+
+![Trains in Sri Lanka](../../assets/images/guides/getting-around/Trains.avif)
 
 **Types of trains (Good to know):**
 
-- **Slow Trains** — Stops at most stations, best for short hops.
-- **Express Trains** — Fewer stops, faster journey times.
-- **Night Mail** — Overnight service, useful for covering long distances while you sleep. (Opt for reserved seats/coaches, avoid 3rd class for safety reasons)
-- **Intercity** — Faster trains, fewer stops, limited routes.
+- **Slow Trains** - Stops at most stations, best for short hops.
+- **Express Trains** - Fewer stops, faster journey times.
+- **Night Mail** - Overnight service, useful for covering long distances while you sleep. (Opt for reserved seats/coaches, avoid 3rd class for safety reasons)
+- **Intercity** - Faster trains, fewer stops, limited routes.
 
 **Things to know before you travel:**
 
-- Tickets are valid only on the date of issue and for a single one-way trip. Keep your ticket safe — inspections happen during the journey, and it will be collected at your destination.
+- Tickets are valid only **on the date of issue** and for a **single one-way trip**. Keep your ticket safe since inspections may happen during the journey, and it will be collected at your destination.
 - Trains have washrooms on board. Water is available, but it's worth carrying tissues.
 - Watch your bags in overhead racks — theft can happen, especially on busy routes.
 - Avoid rush hours if you can: **6:00–8:00** and **15:00–18:00** tend to be the most crowded.
@@ -295,6 +300,8 @@ Note that seat reservations are different from normal commuter tickets. Tickets 
 You may have to wait in line to purchase tickets at the station. So, get to the station a bit earlier.
 
 ◻ **Through Your Hotel or Guesthouse:** Many guesthouses can arrange bookings for an additional fee.
+
+</CustomAccordion>
 
 ## Vehicle Rental
 
