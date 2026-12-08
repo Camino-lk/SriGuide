@@ -31,8 +31,8 @@ export default defineConfig({
 
       // ---- End Customizations ----
       logo: {
-        light: "./src/assets/images/SriGuideLogo-LM.svg",
-        dark: "./src/assets/images/SriGuideLogo-DM.svg",
+        light: "./src/assets/images/SriGuideLogo-LM-Xmas.svg",
+        dark: "./src/assets/images/SriGuideLogo-DM-Xmas.svg",
         replacesTitle: true,
       },
       social: [
