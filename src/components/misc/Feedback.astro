@@ -1,50 +1,144 @@
 ---
 /*
  * Send text feedback about page content
+ * -- Customizable `messages` prop for i18n
  */
 
 import { Icon } from "@astrojs/starlight/components";
 
-const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
+const {
+  question,
+  yesLabel,
+  noLabel,
+  promptUp,
+  promptDown,
+  label,
+  placeholder,
+  tos,
+  cta,
+  messages = {},
+} = Astro.props;
+
+const clientMessages = JSON.stringify({
+  sending: "Sending feedback…",
+  sent: "Thanks! Your feedback was sent.",
+  verify: "Please complete the verification.",
+  network: "Network error. Please try again.",
+  captcha: "Verification failed. Please try again.",
+  validation: "Please check the highlighted fields.",
+  rate_limited: "Too many attempts. Please wait a few minutes.",
+  forbidden: "You are not allowed to use this form.",
+  unknown_form: "This form is not recognized.",
+  server: "Something went wrong on our side. Please try again later.",
+  ...messages,
+});
 ---
 
-<div class="contact-box not-content">
-  <div class="cb-top">
-    <span class="cb-title"
-      ><Icon name="pen" class="cb-title-icon" />{title}</span
-    >
-    <span class="cb-subtitle">{subtitle}</span>
+<div
+  class="contact-box not-content"
+  data-feedback
+  data-prompt-up={promptUp}
+  data-prompt-down={promptDown}
+  data-messages={clientMessages}
+>
+  <!-- Rate Btn Row -->
+  <div class="cb-rate">
+    <span class="cb-question" id="cb-question">{question}</span>
+    <div class="cb-rate-btns" role="group" aria-labelledby="cb-question">
+      <button
+        type="button"
+        class="cb-rate-btn"
+        data-rating="up"
+        aria-pressed="false"
+        aria-controls="cb-panel"
+        aria-expanded="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 10v11"></path>
+          <path
+            d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+          ></path>
+        </svg>
+        <span>{yesLabel}</span>
+      </button>
+      <button
+        type="button"
+        class="cb-rate-btn"
+        data-rating="down"
+        aria-pressed="false"
+        aria-controls="cb-panel"
+        aria-expanded="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M17 14V3"></path>
+          <path
+            d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"
+          ></path>
+        </svg>
+        <span>{noLabel}</span>
+      </button>
+    </div>
   </div>
 
-  <form data-veloz-form="sg-feedback">
-    <div class="field">
-      <label for="cb-feedback">{label}</label>
-      <textarea
-        id="cb-feedback"
-        name="feedback"
-        placeholder={placeholder}
-        rows="6"
-        required
-        minlength="5"
-        maxlength="1000"></textarea>
-      <span class="err" data-error-for="feedback"></span>
-    </div>
+  <!-- Expanded panel | Feedback form -->
+  <div class="cb-panel" id="cb-panel" inert>
+    <div class="cb-panel-inner">
+      <form data-veloz-form="sg-feedback">
+        <div class="field">
+          <label for="cb-feedback">{label}</label>
+          <p class="cb-prompt" aria-live="polite" data-prompt></p>
+          <textarea
+            id="cb-feedback"
+            name="feedback"
+            placeholder={placeholder}
+            rows="5"
+            required
+            minlength="5"
+            maxlength="1000"></textarea>
+          <span class="err" data-error-for="feedback"></span>
+        </div>
 
-    <div class="_cont_box_ref" aria-hidden="true">
-      <input name="_cont_box_ref" tabindex="-1" autocomplete="off" />
-    </div>
-    <input type="hidden" name="page" value={Astro.url.pathname} />
-    <div class="tos-para">
-      <Icon name="information" class="tos-icon" />
-      <span class="tos-text">
-        {tos}
-      </span>
-    </div>
-    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFK09zqBOGMED8MV"></div>
-    <button type="submit" class="cs-button-solid">{cta}</button>
+        <div class="_cont_box_ref" aria-hidden="true">
+          <input name="_cont_box_ref" tabindex="-1" autocomplete="off" />
+        </div>
+        <!-- For page path -->
+        <input type="hidden" name="page" value={Astro.url.pathname} />
+        <!-- For reaction: Thumbs Up/Down -->
+        <input type="hidden" name="rating" value="" />
 
-    <p class="status" role="status" aria-live="polite" tabindex="-1"></p>
-  </form>
+        <div class="tos-para">
+          <Icon name="information" class="tos-icon" />
+          <span class="tos-text">
+            {tos}
+          </span>
+        </div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFK09zqBOGMED8MV"></div>
+        <button type="submit" class="cs-button-solid">{cta}</button>
+
+        <p class="status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </div>
+  </div>
 </div>
 
 <style is:global>
@@ -53,66 +147,96 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     --cb-error: #d92d20;
     --cb-success: #16a34a;
 
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.25rem;
+    padding: 0.6rem 0.9rem;
     border: 1px solid var(--sl-color-gray-5);
     border-radius: 12px;
     background-color: var(--cb-bg);
   }
 
-  /* header: title | subtitle */
-  .cb-top {
+  /* ---------- compact rating row ---------- */
+  .contact-box .cb-rate {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 0.75rem;
-    row-gap: 0.25rem;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
   }
-  .cb-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--sl-color-accent-high);
-  }
-  .cb-title-icon {
-    width: 1.1em;
-    height: 1.1em;
-    margin-right: 0.4rem;
-    vertical-align: -0.15em;
-  }
-  .cb-subtitle {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+  .contact-box .cb-question {
+    font-size: 0.9rem;
+    font-weight: 600;
     line-height: 1.3;
-    color: var(--sl-color-text-secondary);
+    color: var(--sl-color-text);
   }
-  .cb-subtitle::before {
-    content: "";
-    flex-shrink: 0;
-    width: 1px;
-    height: 1.1em;
-    background-color: var(--sl-color-gray-4);
+  .contact-box .cb-rate-btns {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .contact-box .cb-rate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--sl-color-text-secondary, var(--sl-color-gray-2));
+    background-color: var(--sl-color-black);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out,
+      background-color 0.2s ease-in-out;
+  }
+  .contact-box .cb-rate-btn:hover {
+    color: var(--sl-color-text);
+    border-color: var(--sl-color-gray-4);
+  }
+  .contact-box .cb-rate-btn:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .contact-box .cb-rate-btn[aria-pressed="true"] {
+    color: var(--sl-color-accent-high);
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
   }
 
-  /* form layout */
+  /* ---------- expandable panel ---------- */
+  .contact-box .cb-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.3s ease,
+      opacity 0.25s ease;
+  }
+  .contact-box.is-open .cb-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .contact-box .cb-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px;
+    margin: -4px;
+  }
+  .contact-box.is-open .cb-panel-inner {
+    padding-top: 2rem;
+  }
   .contact-box form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-  .field {
+  .contact-box .field {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.5rem;
   }
-
-  /* label */
-  .field label {
+  .contact-box .field label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -123,11 +247,18 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     white-space: nowrap;
     border: 0;
   }
-  .field textarea {
+  .contact-box .cb-prompt {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sl-color-accent-high);
+  }
+  .contact-box .field textarea {
     width: 100%;
     box-sizing: border-box;
     resize: vertical;
-    min-height: 120px;
+    min-height: 110px;
     padding: 0.6rem 0.75rem;
     font: inherit;
     font-size: 0.9rem;
@@ -140,31 +271,31 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
       border-color 0.2s ease-in-out,
       box-shadow 0.2s ease-in-out;
   }
-  .field textarea::placeholder {
+  .contact-box .field textarea::placeholder {
     color: var(--sl-color-gray-3);
   }
-  .field textarea:hover {
+  .contact-box .field textarea:hover {
     border-color: var(--sl-color-gray-4);
   }
-  .field textarea:focus {
+  .contact-box .field textarea:focus {
     outline: none;
     border-color: var(--sl-color-accent);
     box-shadow: 0 0 0 3px var(--sl-color-accent-low);
   }
-  .field textarea[aria-invalid="true"],
-  .field textarea:user-invalid {
+  .contact-box .field textarea[aria-invalid="true"],
+  .contact-box .field textarea:user-invalid {
     border-color: var(--cb-error);
   }
-  .err {
+  .contact-box .err {
     font-size: 0.75rem;
     color: var(--cb-error);
   }
-  .err:empty {
+  .contact-box .err:empty {
     display: none;
   }
 
   /* terms notice */
-  .tos-para {
+  .contact-box .tos-para {
     display: flex;
     align-items: flex-start;
     gap: 0.4rem;
@@ -172,19 +303,19 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     line-height: 1.4;
     color: var(--sl-color-text-secondary);
   }
-  .tos-icon {
+  .contact-box .tos-icon {
     flex-shrink: 0;
     width: 16px;
     height: 16px;
     margin-top: 1px;
   }
-  .tos-text :global(a) {
+  .contact-box .tos-text a {
     color: var(--sl-color-accent);
     text-decoration: underline;
   }
 
-  /* hp */
-  ._cont_box_ref {
+  /* HP */
+  .contact-box ._cont_box_ref {
     position: absolute;
     left: -9999px;
     width: 1px;
@@ -194,16 +325,16 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     pointer-events: none;
   }
 
-  /* turnstile */
-  .cf-turnstile {
+  /* CF turnstile */
+  .contact-box .cf-turnstile {
     min-height: 65px;
   }
-  .cf-turnstile:empty {
+  .contact-box .cf-turnstile:empty {
     display: none;
   }
 
   /* submit button */
-  .cs-button-solid {
+  .contact-box .cs-button-solid {
     align-self: flex-start;
     padding: 0.55rem 1.2rem;
     font: inherit;
@@ -216,22 +347,22 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
   }
-  .cs-button-solid:hover {
+  .contact-box .cs-button-solid:hover {
     background-color: var(--sl-color-accent-high);
     transform: translateY(-1px);
   }
-  .cs-button-solid:focus-visible {
+  .contact-box .cs-button-solid:focus-visible {
     outline: 2px solid var(--sl-color-accent);
     outline-offset: 2px;
   }
-  .cs-button-solid:disabled {
+  .contact-box .cs-button-solid:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none;
   }
 
   /* status message: .status.is-info | .is-success | .is-error (+ .flash) */
-  .status {
+  .contact-box .status {
     --st-color: var(--sl-color-text-secondary);
     margin: 0;
     padding: 0.55rem 0.75rem;
@@ -243,23 +374,23 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     border-radius: 8px;
     scroll-margin-bottom: 1rem;
   }
-  .status:empty {
+  .contact-box .status:empty {
     display: none;
   }
-  .status.is-info {
+  .contact-box .status.is-info {
     --st-color: var(--sl-color-text-secondary);
   }
-  .status.is-success {
+  .contact-box .status.is-success {
     --st-color: var(--cb-success);
   }
-  .status.is-error {
+  .contact-box .status.is-error {
     --st-color: var(--cb-error);
   }
-  .status:focus,
-  .status:focus-visible {
+  .contact-box .status:focus,
+  .contact-box .status:focus-visible {
     outline: none;
   }
-  .status.flash {
+  .contact-box .status.flash {
     animation: cb-pulse 0.9s ease-out;
   }
   @keyframes cb-pulse {
@@ -272,13 +403,15 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .status.flash {
-      animation: none;
-    }
-    .cs-button-solid {
+    .contact-box .cb-panel,
+    .contact-box .cb-rate-btn,
+    .contact-box .cs-button-solid {
       transition: none;
     }
-    .cs-button-solid:hover {
+    .contact-box .status.flash {
+      animation: none;
+    }
+    .contact-box .cs-button-solid:hover {
       transform: none;
     }
   }
@@ -286,23 +419,17 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
   /* mobile */
   @media (max-width: 520px) {
     .contact-box {
-      padding: 1rem;
+      padding: 0.6rem 0.75rem;
     }
-    .cb-top {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .cb-subtitle::before {
-      display: none;
-    }
-    .cs-button-solid {
+    .contact-box .cs-button-solid {
       align-self: stretch;
     }
   }
 </style>
 
 <script>
-  let tsPromise;
+  // ---------- Turnstile (lazy) ----------
+  let tsPromise: Promise<any> | null = null;
 
   function loadTurnstile() {
     if (tsPromise) return tsPromise;
@@ -312,7 +439,7 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
         "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
       s.async = true;
       s.defer = true;
-      s.onload = () => resolve(window.turnstile);
+      s.onload = () => resolve((window as any).turnstile);
       s.onerror = () => {
         tsPromise = null; // allow a retry
         reject(new Error("Turnstile failed to load"));
@@ -322,8 +449,8 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     return tsPromise;
   }
 
-  async function mountTurnstile(form) {
-    const box = form.querySelector(".cf-turnstile");
+  async function mountTurnstile(form: HTMLFormElement) {
+    const box = form.querySelector<HTMLElement>(".cf-turnstile");
     if (!box || box.dataset.widgetId) return;
     const ts = await loadTurnstile();
     if (box.dataset.widgetId) return; // guard against double mount
@@ -333,31 +460,54 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
     });
   }
 
-  // load on first sign of intent
-  document.querySelectorAll("[data-veloz-form]").forEach((form) => {
-    form.addEventListener("focusin", () => mountTurnstile(form), {
-      once: true,
-    });
-  });
-</script>
-
-<script>
+  // ---------- Feedback box ----------
   // Veloz-Connector endpoint
   const ENDPOINT = "https://veloz.sri-guide.com/send";
 
-  const MESSAGES = {
-    captcha: "Verification failed. Please try again.",
-    validation: "Please check the highlighted fields.",
-    rate_limited: "Too many attempts. Please wait a few minutes.",
-    forbidden: "This form is not allowed to send messages.",
-    unknown_form: "This form is not allowed to send messages.",
-    server: "Something went wrong on our side. Please try again later.",
-  };
-
-  document.querySelectorAll("form[data-veloz-form]").forEach((form) => {
-    const button: HTMLButtonElement | null = form.querySelector(
+  document.querySelectorAll<HTMLElement>("[data-feedback]").forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>("form[data-veloz-form]")!;
+    const panel = root.querySelector<HTMLElement>(".cb-panel")!;
+    const prompt = root.querySelector<HTMLElement>("[data-prompt]")!;
+    const ratingInput = form.querySelector<HTMLInputElement>(
+      'input[name="rating"]',
+    )!;
+    const rateBtns = root.querySelectorAll<HTMLButtonElement>("[data-rating]");
+    const submitBtn = form.querySelector<HTMLButtonElement>(
       'button[type="submit"]',
     )!;
+
+    const MSG: Record<string, string> = JSON.parse(
+      root.dataset.messages || "{}",
+    );
+    const prompts: Record<string, string> = {
+      up: root.dataset.promptUp || "",
+      down: root.dataset.promptDown || "",
+    };
+
+    function setRating(value: "up" | "down") {
+      ratingInput.value = value;
+      prompt.textContent = prompts[value];
+      rateBtns.forEach((b) => {
+        const active = b.dataset.rating === value;
+        b.setAttribute("aria-pressed", String(active));
+        b.setAttribute("aria-expanded", "true");
+      });
+      root.classList.add("is-open");
+      panel.removeAttribute("inert");
+      // start turnstile
+      mountTurnstile(form);
+    }
+
+    rateBtns.forEach((btn) =>
+      btn.addEventListener("click", () =>
+        setRating(btn.dataset.rating as "up" | "down"),
+      ),
+    );
+
+    // turnstile on form keyboard focus
+    form.addEventListener("focusin", () => mountTurnstile(form), {
+      once: true,
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -368,11 +518,11 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
       const fd = new FormData(form);
       const token = fd.get("cf-turnstile-response");
       if (!token) {
-        showStatus(form, "Please complete the verification.", "error");
+        showStatus(form, MSG.verify, "error");
         return;
       }
 
-      const fields = {};
+      const fields: Record<string, string> = {};
       for (const [key, value] of fd.entries()) {
         if (
           typeof value === "string" &&
@@ -383,8 +533,8 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
         }
       }
 
-      button.disabled = true;
-      showStatus(form, "Sending feedback…", "info");
+      submitBtn.disabled = true;
+      showStatus(form, MSG.sending, "info");
       let resetChallenge = true;
 
       try {
@@ -402,32 +552,37 @@ const { title, subtitle, label, placeholder, tos, cta } = Astro.props;
 
         if (res.ok && data.ok) {
           form.reset();
-          showStatus(form, "Thanks! Your feedback was sent.", "success");
+          showStatus(form, MSG.sent, "success");
         } else {
-          showStatus(form, MESSAGES[data.error] || MESSAGES.server, "error");
+          showStatus(form, MSG[data.error] || MSG.server, "error");
 
           for (const [key, msg] of Object.entries(data.fields || {})) {
             const el = form.querySelector(
               `[data-error-for="${CSS.escape(key)}"]`,
             );
-            if (el) el.textContent = msg;
+            if (el) el.textContent = msg as string;
           }
           // Validation errors don't consume the Turnstile token, so keep it.
           if (data.error === "validation") resetChallenge = false;
         }
       } catch {
-        showStatus(form, "Network error. Please try again.", "error");
+        showStatus(form, MSG.network, "error");
       } finally {
-        button.disabled = false;
-        if (resetChallenge && window.turnstile) {
-          turnstile.reset(form.querySelector(".cf-turnstile"));
+        submitBtn.disabled = false;
+        const ts = (window as any).turnstile;
+        if (resetChallenge && ts) {
+          ts.reset(form.querySelector(".cf-turnstile"));
         }
       }
     });
   });
 
-  function showStatus(form, message, type = "info") {
-    const el = form.querySelector(".status");
+  function showStatus(
+    form: HTMLFormElement,
+    message: string,
+    type: "info" | "success" | "error" = "info",
+  ) {
+    const el = form.querySelector<HTMLElement>(".status");
     if (!el) return;
     el.textContent = message;
     el.className = `status is-${type}`; // info | success | error

@@ -59,14 +59,14 @@ Al entrar en Sri Lanka, los funcionarios de inmigración pueden solicitar:
 
 1. Visita la página web oficial: [https://eta.gov.lk](https://www.eta.gov.lk)
 2. Lee atentamente las actualizaciones y noticias publicadas
-3. Completa la solicitud (5-10 minutos)
+3. Completa la solicitud (10-15 minutos)
 4. Paga con tarjeta de crédito o débito
 5. Recibe el aviso de confirmación
 6. Recibe ETA por correo electrónico (imprímela o guárdala en el móvil)
 
 :::caution[Evita las estafas | Sitios web de terceros]
 Consulte siempre los sitios web oficiales del Gobierno de Sri Lanka, que terminan en **`.gov.lk`**. Los sitios web de terceros pueden cobrar **sus propias tarifas de servicio**, ¡pero es posible que puedas obtener una ETA de forma gratuita o a un precio más bajo!
-Los motores de búsqueda (como Google) suelen mostrarlos entre los primeros resultados y algunas agencias de viajes o sitios web pueden redirigirle a ellos.
+Los motores de búsqueda (como Google) suelen mostrarlos entre los primeros resultados y algunas agencias de viajes o sitios web pueden redirigirte a ellos.
 :::
 
 <AuthoritySources
@@ -548,10 +548,25 @@ Llame al siguiente número para **conectarse con la División de Policía Turís
 </FAQSection>
 
 <Feedback
-  title="¡Tu voz importa!"
-  subtitle="¿Cómo podemos mejorar esta página?"
+  question="¿Fue útil esta página?"
+  yesLabel="Sí"
+  noLabel="No"
+  promptUp="❤ ¡Excelente! ¿Alguna sugerencia?"
+  promptDown="😢 Lo siento mucho. ¿Qué podemos mejorar?"
   label="Tu opinión"
   placeholder="No pedimos detalles de contacto, pero si incluyes tu correo electrónico podremos responderte."
   tos="Al enviar este comentario, aceptas nuestros Términos y Política de Privacidad."
   cta="Enviar comentario"
+  messages={{
+    sending: "Enviando tu comentario...",
+    sent: "¡Gracias! Tu comentario fue enviado.",
+    verify: "Por favor, completa la verificación.",
+    network: "Error de red. Por favor, inténtalo de nuevo.",
+    captcha: "La verificación falló. Por favor, inténtalo de nuevo.",
+    validation: "Por favor, revisa los campos resaltados.",
+    rate_limited: "Demasiados intentos. Por favor, espera unos minutos.",
+    forbidden: "No tienes permiso para usar este formulario.",
+    unknown_form: "Este formulario no es reconocido.",
+    server: "Algo salió mal de nuestro lado. Por favor, inténtalo de nuevo",
+  }}
 />

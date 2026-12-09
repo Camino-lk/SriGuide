@@ -10,6 +10,7 @@ articleImage: /img/guides/og-images/es/apps.jpg
 
 import VerifiedBox from "../../../components/misc/VerifiedBox.astro";
 import AppCards from "../../../components/Guides/AppCards.astro";
+import FAQSection from "../../../components/Guides/FAQSection.astro";
 import Feedback from "../../../components/misc/Feedback.astro";
 
 <VerifiedBox username="Dilshan-H" datePublished={frontmatter.datePublished} />
@@ -335,11 +336,73 @@ Todas las aplicaciones también están disponibles en [F-Droid](https://f-droid.
 Dialog y Mobitel son las dos redes móviles más fiables de Sri Lanka. Ambas tienen mostradores en la zona de llegadas del Aeropuerto. Una tarjeta SIM para turistas con un buen plan de datos cuesta muy poco y te permite estar conectado desde el momento en que aterrizas.
 :::
 
+<FAQSection title="Preguntas frecuentes">
+  <details>
+    <summary>¿Mejor app de transporte en Sri Lanka?</summary>
+    **PickMe** y **Uber** son las dos principales aplicaciones de transporte que
+    se utilizan habitualmente en Sri Lanka. **PickMe** tiene una cobertura más
+    amplia en todo el país, mientras que **Uber** se limita más a Colombo y a
+    algunas otras ciudades. Ninguna de las dos aplicaciones tiene cobertura en
+    las zonas rurales.
+  </details>
+  <details>
+    <summary>¿Puedo usar un VPN en Sri Lanka?</summary>
+    Sí, **VPNs/Tor/proxies** no están prohibidos en Sri Lanka. Usar estas
+    herramientas para eludir restricciones o para actividades ilegales no es
+    recomendable.
+  </details>
+  <details>
+    <summary>¿Cuál es la mejor app de mapas para Sri Lanka?</summary>
+    **Google Maps** es la aplicación de mapas más fiable de Sri Lanka. Utilizar
+    aplicaciones basadas en OpenStreetMap, como **Organic Maps**, también es una
+    buena opción, pero, lamentablemente, faltan muchos elementos debido a la
+    falta de contribuciones locales.
+  </details>
+  <details>
+    <summary>¿Puedo pagar con apps digitales en Sri Lanka?</summary>
+    Depende del comercio. En Sri Lanka existen servicios como la integración
+    *Google Pay-VISA*, pero su aceptación no es generalizada. Es posible que
+    solo los hoteles de lujo, los restaurantes y algunas sucursales de
+    supermercados acepten este tipo de pagos. Las **tarjetas de débito y crédito
+    VISA/Mastercard** se aceptan de forma generalizada en la mayoría de los
+    establecimientos.
+  </details>
+  <details>
+    <summary>¿Hay cajeros automáticos en Sri Lanka?</summary>
+    Sí, hay muchos cajeros automáticos en Sri Lanka. Se pueden encontrar en la
+    mayoría de las ciudades y pueblos, sobre todo en las zonas comerciales, los
+    bancos y los centros comerciales.
+  </details>
+  <details>
+    <summary>¿App de mensajería más común en Sri Lanka?</summary>
+    **WhatsApp** es la aplicación de mensajería más utilizada en Sri Lanka.
+    También se utilizan **Facebook Messenger** e **Instagram**. Las aplicaciones
+    enfocadas en la privacidad, como **Signal**, apenas se utilizan. (*Si te
+    preguntas por qué, es que la gente no está familiarizada con el concepto de
+    privacidad digital.*)
+  </details>
+</FAQSection>
+
 <Feedback
-  title="¡Tu voz importa!"
-  subtitle="¿Cómo podemos mejorar esta página?"
+  question="¿Fue útil esta página?"
+  yesLabel="Sí"
+  noLabel="No"
+  promptUp="❤ ¡Excelente! ¿Alguna sugerencia?"
+  promptDown="😢 Lo siento mucho. ¿Qué podemos mejorar?"
   label="Tu opinión"
   placeholder="No pedimos detalles de contacto, pero si incluyes tu correo electrónico podremos responderte."
   tos="Al enviar este comentario, aceptas nuestros Términos y Política de Privacidad."
   cta="Enviar comentario"
+  messages={{
+    sending: "Enviando tu comentario...",
+    sent: "¡Gracias! Tu comentario fue enviado.",
+    verify: "Por favor, completa la verificación.",
+    network: "Error de red. Por favor, inténtalo de nuevo.",
+    captcha: "La verificación falló. Por favor, inténtalo de nuevo.",
+    validation: "Por favor, revisa los campos resaltados.",
+    rate_limited: "Demasiados intentos. Por favor, espera unos minutos.",
+    forbidden: "No tienes permiso para usar este formulario.",
+    unknown_form: "Este formulario no es reconocido.",
+    server: "Algo salió mal de nuestro lado. Por favor, inténtalo de nuevo",
+  }}
 />
