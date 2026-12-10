@@ -10,6 +10,7 @@ articleImage: /img/guides/og-images/en/apps.jpg
 
 import VerifiedBox from "../../components/misc/VerifiedBox.astro";
 import AppCards from "../../components/Guides/AppCards.astro";
+import FAQSection from "../../components/Guides/FAQSection.astro";
 import Feedback from "../../components/misc/Feedback.astro";
 
 <VerifiedBox username="Dilshan-H" datePublished={frontmatter.datePublished} />
@@ -330,11 +331,56 @@ Make sure to follow local guidelines and rely on your common senses as well. All
 Dialog and Mobitel are the two most reliable mobile networks in Sri Lanka. Both have counters inside Bandaranaike International Airport arrivals — pick one up before you exit. A tourist SIM with a solid data plan costs very little and means you're connected from the moment you land.
 :::
 
+<FAQSection title="Frequently Asked Questions">
+  <details>
+    <summary>Which ride app should I use in Sri Lanka?</summary>
+    **PickMe** and **Uber** are the two main ride-hailing apps actively used in
+    Sri Lanka. **PickMe** has wider coverage across the country, while **Uber**
+    is more limited to Colombo and a few other cities. Both apps lack coverage
+    in rural areas.
+  </details>
+  <details>
+    <summary>Can I use a VPN in Sri Lanka?</summary>
+    Yes, **VPNs/Tor/proxies** are not banned in Sri Lanka. Using such tools for
+    bypassing restrictions or for illegal activities not encouraged.
+  </details>
+  <details>
+    <summary>Which maps app should I use in Sri Lanka?</summary>
+    **Google Maps** is the most reliable maps app in Sri Lanka. Using
+    OpenStreetMap-based apps like **Organic Maps** is also a good option, but
+    sadly, many elements are missing due to the lack of local contributions.
+  </details>
+  <details>
+    <summary>Can I pay with wallet apps in Sri Lanka?</summary>
+    It depends on the merchant. *Google Pay-VISA* integration like services are
+    available in Sri Lanka, but not widely accepted. Only in high-end hotels,
+    restaurants, and some supermarket branches may accept such payments.
+    **VISA/Mastercard debit/credit cards** are widely accepted in most places.
+  </details>
+  <details>
+    <summary>Are ATMs available in Sri Lanka?</summary>
+    Yes, ATMs are widely available in Sri Lanka. You can find them in most
+    cities and towns, particularly in commercial areas, banks, and shopping
+    centers.
+  </details>
+  <details>
+    <summary>Which messaging app to use in Sri Lanka?</summary>
+    **WhatsApp** is the most widely used messaging app in Sri Lanka. **Facebook
+    Messenger**, **Instagram** are also used. Privacy-focused apps like
+    **Signal** are rarely used. (*if you wonder why; people are not familiar
+    with the concept of digital privacy.*)
+  </details>
+</FAQSection>
+
 <Feedback
-  title="Your voice matters!"
-  subtitle="How can we improve this page?"
+  question="Was this page helpful?"
+  yesLabel="Yes"
+  noLabel="No"
+  promptUp="❤ Great! Any suggestions?"
+  promptDown="😢 Sorry to hear that. What can we improve?"
   label="Your feedback"
   placeholder="We don't ask for contact details, but including your email helps us get back to you."
   tos="By submitting this feedback, you agree to our Terms and Privacy Policy."
   cta="Send feedback"
+  messages={{}}
 />
