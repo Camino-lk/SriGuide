@@ -12,6 +12,7 @@ import VerifiedBox from "../../../components/misc/VerifiedBox.astro";
 import AppCards from "../../../components/Guides/AppCards.astro";
 import CustomAccordion from "../../../components/Guides/CustomAccordion.astro";
 import FAQSection from "../../../components/Guides/FAQSection.astro";
+import Feedback from "../../../components/misc/Feedback.astro";
 
 <VerifiedBox username="Dilshan-H" datePublished={frontmatter.datePublished} />
 
@@ -473,3 +474,27 @@ Visite nuestra [Herramientas de viaje](/es/travel-toolkit) para acceder a frases
     autopistas, donde son de **100 km/h** (62 mph).
   </details>
 </FAQSection>
+
+<Feedback
+  question="¿Fue útil esta página?"
+  yesLabel="Sí"
+  noLabel="No"
+  promptUp="❤ ¡Excelente! ¿Alguna sugerencia?"
+  promptDown="😢 Lo siento mucho. ¿Qué podemos mejorar?"
+  label="Tu opinión"
+  placeholder="No pedimos detalles de contacto, pero si incluyes tu correo electrónico podremos responderte."
+  tos="Al enviar este comentario, aceptas nuestros Términos y Política de Privacidad."
+  cta="Enviar comentario"
+  messages={{
+    sending: "Enviando tu comentario...",
+    sent: "¡Gracias! Tu comentario fue enviado.",
+    verify: "Por favor, completa la verificación.",
+    network: "Error de red. Por favor, inténtalo de nuevo.",
+    captcha: "La verificación falló. Por favor, inténtalo de nuevo.",
+    validation: "Por favor, revisa los campos resaltados.",
+    rate_limited: "Demasiados intentos. Por favor, espera unos minutos.",
+    forbidden: "No tienes permiso para usar este formulario.",
+    unknown_form: "Este formulario no es reconocido.",
+    server: "Algo salió mal de nuestro lado. Por favor, inténtalo de nuevo",
+  }}
+/>
