@@ -6,6 +6,19 @@
 
 import { Icon } from "@astrojs/starlight/components";
 
+interface Props {
+  question: string;
+  yesLabel: string;
+  noLabel: string;
+  promptUp: string;
+  promptDown: string;
+  label: string;
+  placeholder: string;
+  tos: string;
+  cta: string;
+  messages?: Record<string, string>;
+}
+
 const {
   question,
   yesLabel,
