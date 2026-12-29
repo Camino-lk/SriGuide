@@ -7,7 +7,7 @@ author:
   url: https://github.com/Dilshan-H
 ---
 
-_Last updated: 2026.10.16_
+_Last updated: 2026.12.29_
 
 Please read these terms before using SriGuide (the "Site"). By accessing or using the Site, you agree to be bound by them.
 
@@ -15,7 +15,9 @@ Please read these terms before using SriGuide (the "Site"). By accessing or usin
 
 ## 1. About The Site
 
-The Site is a free, independently maintained travel information resource about Sri Lanka. It is operated as a personal project, initiated under 'Camino', an online startup foundation focused on tourism sector in Sri Lanka and is not a commercial entity. The Site is not affiliated with any government, tourism authority, travel agency, or commercial entity.
+The Site is a free, independently maintained travel information resource about Sri Lanka. It is operated as a project, initiated under 'Camino', an online startup foundation focused on tourism sector in Sri Lanka and is not a commercial entity.
+
+The Site is not affiliated with any government, tourism authority, travel agency, or commercial entity.
 
 ---
 
@@ -97,7 +99,9 @@ The Site may be installed as a Progressive Web App (PWA). Certain features use y
 
 ## 8. Open Source
 
-The source code for the Site is publicly available on GitHub. It is made available under the terms of the license specified in the repository. Contributing to the project — whether through code, content, or feedback is voluntary and subject to the contribution guidelines in the repository.
+The source code for the Site is publicly available on GitHub. It is made available under the terms of the license specified in the repository.
+
+Contributing to the project — whether through code, content, or feedback is voluntary and subject to the contribution guidelines in the repository.
 
 ---
 
@@ -106,7 +110,7 @@ The source code for the Site is publicly available on GitHub. It is made availab
 - The Site contains no advertising.
 - The Site contains no affiliate or referral links.
 - No payment is required to access any content on the Site.
-- Financial contributions via Buy Me a Coffee are entirely voluntary and confer no rights, guarantees, or preferential treatment.
+- Financial contributions via _Buy Me a Coffee_ are entirely voluntary and confer no rights, guarantees, or preferential treatment.
 
 ---
 
@@ -136,13 +140,15 @@ The Site and its contents are provided **"as is"** without warranties of any kin
 
 ## 12. Limitation of Liability
 
-To the fullest extent permitted by applicable law, the operator of the Site shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of — or inability to use — the Site or the information it contains.
+To the fullest extent permitted by applicable law, the operators/developers of the Site shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of — or inability to use — the Site or the information it contains.
 
 ---
 
 ## 13. Changes to These Terms
 
-These terms may be updated from time to time. The "last updated" date at the top of this page reflects the most recent revision. Continued use of the Site after any change constitutes acceptance of the updated terms.
+These terms may be updated from time to time. The "last updated" date at the top of this page reflects the most recent revision.
+
+Continued use of the Site after any change constitutes acceptance of the updated terms.
 
 ---
 
@@ -151,3 +157,9 @@ These terms may be updated from time to time. The "last updated" date at the top
 If you have questions about these terms, reach to us through:
 
 📧 [contact@sri-guide.com](mailto:contact@sri-guide.com)
+
+<hr/>
+
+:::note
+In the event of any discrepancy between the English version of this document and any translation, the English version shall prevail.
+:::

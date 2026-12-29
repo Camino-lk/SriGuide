@@ -7,184 +7,213 @@ author:
   url: https://github.com/Dilshan-H
 ---
 
-_Last updated: 2026.10.16_
+_Última actualización: 2026.12.29_
 
-This privacy policy explains what data is collected when you use SriGuide (the "Site"), how it is used, and which third-party services are involved. The Site is operated as an open-source project, initiated under 'Camino', an online startup foundation focused on tourism sector in Sri Lanka and is not a commercial entity.
-
----
-
-## 1. The Short Version
-
-The Site is built to be as privacy-respecting as possible. There are no advertising trackers, no Google products, no invasive analytics, and no data sold to third parties. Most of the tools used here do not collect personal data at all. Where optional personal data is collected — such as via feedback or testimonial forms — it is always optional and used only for the stated purpose.
+Esta política de privacidad explica qué datos se recopilan cuando utilizas SriGuide (el «Sitio»), cómo se utilizan y qué servicios de terceros intervienen. El Sitio se desarrolla y mantiene como un proyecto de código abierto, impulsado por «Camino», una fundación de emprendimiento en línea centrada en el sector turístico de Sri Lanka, y no constituye una entidad comercial.
 
 ---
 
-## 2. Analytics: Simple Analytics
+## 1. Resumen
 
-The Site uses [Simple Analytics](https://www.simpleanalytics.com) to understand how visitors find and use the Site. Simple Analytics was chosen specifically because it collects no personal data, uses no cookies, and performs no fingerprinting.
-
-What Simple Analytics collects:
-
-- Page views and referrer sources (aggregated, not individual)
-- Country-level location (not city or precise location)
-- Browser type and device category (no device identifiers)
-
-What Simple Analytics does **not** collect:
-
-- IP addresses
-- Cookies or persistent identifiers
-- Any personally identifiable information
-
-Simple Analytics is based in the EU, processes all data within the EU, and is fully compliant with the GDPR, ePrivacy Directive, the UK GDPR, and the PECT. No cookie consent banner is required for Simple Analytics because no personal data is processed. For more information, see [Simple Analytics' privacy documentation](https://docs.simpleanalytics.com/introduction-to-legal).
-
-The data retained is limited to a 30-day rolling window and traffic data older than 30 days will be automatically deleted from their servers.
-The Site respects the Do Not Track (DNT) browser setting. Visitors with DNT enabled are excluded from analytics entirely.
+El Sitio está diseñado para respetar la privacidad de sus visitantes en la mayor medida posible. No utiliza rastreadores publicitarios, productos de Google, herramientas de análisis invasivas ni vende datos a terceros. La mayoría de las herramientas utilizadas en el Sitio no recopilan datos personales. Cuando se recopilan datos personales de forma opcional, por ejemplo, mediante formularios de comentarios o testimonios, estos se utilizan exclusivamente para la finalidad indicada.
 
 ---
 
-## 3. Forms (Non-embedded)
+## 2. Analítica: Simple Analytics
 
-The Site uses [Tally](https://tally.so) to host standalone forms (linked to, not embedded on the Site's pages). Tally is based in Belgium (EU) and complies with the GDPR framework. All form data is encrypted in transit and at rest, and stored on servers within the European Union. For more information, see [Tally's privacy documentation](https://tally.so/help/privacy-policy)
+El Sitio utiliza [Simple Analytics](https://www.simpleanalytics.com) para comprender cómo los visitantes encuentran y utilizan el Sitio. Se eligió Simple Analytics precisamente porque no recopila datos personales, no utiliza cookies ni realiza técnicas de identificación mediante huellas digitales (fingerprinting).
 
-The following forms will automatically detect and store your country (derived from your IP address). Tally.so may also record your IP address as submission metadata.
+Qué datos recopila Simple Analytics:
 
-We retain shared data such as approved testimonials and associated photos on the Site for as long as needed. If you request removal, your content will be deleted from the Site and we will also delete any copies held in our Tally.so's system.
+- Visitas a páginas y fuentes de referencia (de forma agregada, no individualizada).
+- Ubicación geográfica a nivel de país (sin identificar ciudades ni ubicaciones precisas).
+- Tipo de navegador y categoría de dispositivo (sin identificadores de dispositivos).
 
-### 3.1 Feedback Form
+Qué datos **NO** recopila Simple Analytics:
 
-The feedback form collects your ratings and any written feedback you choose to provide. You may also be asked what best describes your relationship to Sri Lanka (e.g. visitor, local, planning a trip) — this helps us better understand and act on your feedback.
-Providing an email address is entirely optional and only used to respond to your message directly. If you do not provide an email, no identifying information is collected.
+- Direcciones IP.
+- Cookies ni identificadores persistentes.
+- Ningún tipo de información que permita identificar personalmente a los usuarios.
 
-### 3.2 Testimonial Form
+Simple Analytics tiene su sede en la Unión Europea, procesa todos los datos dentro de la UE y cumple plenamente con el Reglamento General de Protección de Datos (RGPD), la Directiva sobre privacidad y comunicaciones electrónicas (ePrivacy), el RGPD del Reino Unido (UK GDPR) y la normativa PECT. No es necesario mostrar un aviso de consentimiento de cookies para utilizar Simple Analytics, ya que no se procesan datos personales. Para obtener más información, consulta [la documentación de privacidad de Simple Analytics](https://docs.simpleanalytics.com/introduction-to-legal).
 
-If you choose to submit a testimonial, the form will ask for your first name, photo, location, and a written testimonial. Your first name, photo, and testimonial text are required fields. You may also be asked what best describes your relationship to Sri Lanka (e.g. visitor, local, planning a trip) — this helps us better understand and act on your feedback.
+Los datos almacenados se limitan a un período móvil de 30 días. Los datos de tráfico con una antigüedad superior a 30 días se eliminan automáticamente de sus servidores.
 
-Before submitting, you will be asked to agree to one or both of the following:
-
-- Website use: your first name, location, photo, and testimonial may be published publicly on this site.
-- Extended media use: your photo and testimonial may additionally be used in promotional materials, including social media posts and other online channels.
-
-The first consent is required to submit. The second is optional and only applies if you choose to tick it.
-By submitting a photo, you confirm that you own the rights to it.
-All submissions are reviewed before publishing. We reserve the right to edit, remove, or decline testimonials that contain personally identifiable information (PII) or violate our guidelines. Please avoid sharing sensitive personal data (e.g., full home address, financial details, government IDs) in your testimonial.
-You can request removal of your published testimonial at any time by contacting [contact@sri-guide.com](mailto:contact@sri-guide.com).
-
-### 3.3 Your Rights as a Form Respondent
-
-Under GDPR, you have the right to:
-
-- Request access to the personal data you submitted
-- Request correction or deletion of your data
-- Withdraw consent at any time
-
-To exercise any of these rights, contact [contact@sri-guide.com](mailto:contact@sri-guide.com).
+El Sitio respeta la configuración «Do Not Track» (DNT) del navegador. Los visitantes que tengan esta opción activada quedan completamente excluidos de las estadísticas de analítica.
 
 ---
 
-## 4. Forms (Embedded)
+## 3. Formularios (no integrados)
 
-The Site also includes embedded forms that are directly integrated into the pages. These forms are managed and hosted on the Site itself, ensuring that all data is handled in accordance with the Site's privacy practices.
+El Sitio utiliza [Tally](https://tally.so) para alojar formularios independientes (a los que se accede mediante enlaces, sin estar integrados en las páginas del Sitio). Tally tiene su sede en Bélgica (UE) y cumple con el marco normativo del RGPD. Todos los datos enviados a través de los formularios están cifrados tanto durante la transmisión como durante su almacenamiento, y se guardan en servidores ubicados dentro de la Unión Europea. Para obtener más información, consulta [la política de privacidad de Tally](https://tally.so/help/privacy-policy).
 
-### 4.1 Page Feedback Forms
+Los siguientes formularios detectarán y almacenarán automáticamente tu país (determinado a partir de tu dirección IP). Tally.so también puede registrar tu dirección IP como parte de los metadatos del envío.
 
-These forms allow you to provide feedback on specific pages. When you submit feedback through a page feedback form, we collect the message you write, the page you submitted it from, and, if you provide it, your email address. We use this to read and respond to feedback, to improve the Site, and to contact you if you have provided an email address.
-We keep all submitted feedback for as long as necessary to address the feedback and improve the Site.
+Conservamos en el Sitio los datos compartidos, como los testimonios aprobados y las fotografías asociadas, durante el tiempo que sea necesario. Si solicitas su eliminación, retiraremos tu contenido del Sitio y también eliminaremos cualquier copia almacenada en el sistema de Tally.so.
 
-### 4.2 Contact Form
+### 3.1 Formulario de comentarios
 
-This form allows you to contact us directly. When you submit a message through the contact form, we collect the message you write, your email address, and your full name. We use this information to read and respond to your message. We keep all submitted messages for as long as necessary to address the inquiry and maintain a record of communication.
+El formulario de comentarios recopila tus valoraciones y cualquier opinión escrita que decidas compartir. También es posible que se te pregunte cuál de las siguientes opciones describe mejor tu relación con Sri Lanka (por ejemplo, visitante, residente o persona que está planificando un viaje). Esta información nos ayuda a comprender mejor tus comentarios y a tomar las medidas oportunas.
 
-### 4.3 Spam and abuse protection (Cloudflare Turnstile)
+Facilitar una dirección de correo electrónico es totalmente opcional y se utilizará únicamente para responder directamente a tu mensaje. Si no proporcionas una dirección de correo electrónico, no se recopilará ninguna información que permita identificarte.
 
-To protect the embedded forms from spam and automated abuse, we use Cloudflare Turnstile, provided by Cloudflare, Inc (https://www.cloudflare.com/). Turnstile loads only when you interact with any of the embedded forms. If you never use the forms, no connection to Cloudflare is made for this purpose.
+### 3.2 Formulario de testimonios
 
-Once loaded, Turnstile runs a verification check in your browser. To perform it, Cloudflare receives technical information such as your IP address, browser and device characteristics, and interaction signals, and uses it to decide whether the request comes from a real person. Cloudflare processes this data under its own privacy policy (https://www.cloudflare.com/privacypolicy/). Our legal basis for using Turnstile is our legitimate interest in protecting the Site from spam and abuse.
+Si decides enviar un testimonio, el formulario te solicitará tu nombre, una fotografía, tu ubicación y un testimonio escrito. El nombre, la fotografía y el texto del testimonio son campos obligatorios. También es posible que se te pregunte cuál de las siguientes opciones describe mejor tu relación con Sri Lanka (por ejemplo, visitante, residente o persona que está planificando un viaje). Esta información nos ayuda a comprender mejor tus comentarios y a tomar las medidas oportunas.
 
-### 4.4 Your Rights as a Form Respondent
+Antes de enviar el formulario, se te pedirá que aceptes uno o ambos de los siguientes usos:
 
-If you have submitted data through any of the embedded forms mentioned above, you have the right to request access to your personal data, request correction or deletion of your data, and withdraw consent at any time. To exercise any of these rights, contact us at [contact@sri-guide.com](mailto:contact@sri-guide.com).
+- Uso en el sitio web: tu nombre, ubicación, fotografía y testimonio podrán publicarse públicamente en este sitio web.
+- Uso adicional en medios de comunicación: tu fotografía y testimonio también podrán utilizarse en materiales promocionales, incluidas publicaciones en redes sociales y otros canales en línea.
 
----
+El primer consentimiento es obligatorio para poder enviar el formulario. El segundo es opcional y solo se aplica si decides marcar la casilla correspondiente.
+Al enviar una fotografía, confirmas que eres titular de los derechos sobre ella.
+Todas las contribuciones se revisan antes de su publicación. Nos reservamos el derecho de editar, eliminar o rechazar testimonios que contengan información de identificación personal (PII) o que incumplan nuestras directrices. Evita compartir datos personales sensibles en tu testimonio (por ejemplo, tu dirección completa, información financiera o documentos de identidad oficiales).
+Puedes solicitar la eliminación de tu testimonio publicado en cualquier momento poniéndote en contacto con nosotros a través de [contact@sri-guide.com](mailto:contact@sri-guide.com).
 
-## 5. Third-Party Services
+### 3.3 Tus derechos como usuario de formularios
 
-The Site uses certain third-party services to provide functionality and improve the user experience.
+En virtud del RGPD, tienes derecho a:
 
-### 5.1 Currency Converter: ExchangeRate-API
+- Solicitar el acceso a los datos personales que hayas enviado.
+- Solicitar la rectificación o eliminación de tus datos.
+- Retirar tu consentimiento en cualquier momento.
 
-The currency converter tool on the Site makes client-side API calls to [ExchangeRate-API](https://www.exchangerate-api.com/) to fetch current exchange rates. These requests are originated directly from your browser and therefore include standard request metadata (for example, your IP address) visible to ExchangeRate-API; the tool does not send form inputs or other personal data from the page. ExchangeRate-API may log request metadata according to its policies. Please refer ExchangeRate-API's [Terms & Privacy Policy](https://www.exchangerate-api.com/terms) for more information.
-
-### 5.2 Maps and Mapping Tiles
-
-The Site uses Leaflet, an open-source mapping library, together with map tiles provided by OpenStreetMap and/or its tile infrastructure.
-
-When map features are displayed, your browser may request map tiles from OpenStreetMap servers. These requests may include technical information such as your IP address, browser information, and request metadata necessary to deliver map content.
-
-For more information about OpenStreetMap and its data practices, please refer to the OpenStreetMap Foundation's [privacy information](https://osmfoundation.org/wiki/Privacy_Policy).
-
-### 5.3 Email Delivery and Communication
-
-We use Resend (https://resend.com), an email delivery service, to send and deliver emails from the Site, including feedback responses, testimonial confirmations, and other communications. Resend processes your email address, the content of messages, and delivery metadata (such as timestamps and delivery status) on our behalf, under its privacy policy (https://resend.com/legal/privacy-policy). You can unsubscribe from any email communications at any time by following the instructions in the email or contacting us directly.
-
-### 5.4 Service Providers and International Transfers
-
-Service providers may be located outside your country of residence. By using the Site, you acknowledge and consent to the transfer of your data to countries that may have different data protection laws than your own. We take appropriate measures to ensure that your data is handled securely and in accordance with applicable privacy laws. We do not sell your personal information to third parties. We only share your data with service providers as necessary to provide the services described in this policy.
-
-## 6. Audio: Google TTS Recordings
-
-Some pages on the Site include audio pronunciations of Sinhala phrases. These audio files are pre-recorded MP3s, utilizing Google TTS service and stored directly on the Site. No API calls are made to Google or any external service during playback. No data is transmitted to Google when you interact with those audio recordings.
+Para ejercer cualquiera de estos derechos, ponte en contacto con nosotros en [contact@sri-guide.com](mailto:contact@sri-guide.com).
 
 ---
 
-## 7. Progressive Web App and Local Storage
+## 4. Formularios (integrados)
 
-The Site is installable as a Progressive Web App (PWA) and configured with automatic updates. This means the app may periodically download updated resources (service worker, JavaScript, other assets such as images) in the background to keep the app current without requiring manual action.
+El Sitio también incluye formularios integrados directamente en sus páginas. Estos formularios se gestionan y alojan en el propio Sitio, lo que garantiza que todos los datos se traten de acuerdo con las prácticas de privacidad del Sitio.
 
-Certain features, such as packing checklists save their state using your browser's `localStorage`. This data is stored **only on your device** in your own browser. It is never transmitted to the Site's servers or any third party. You can clear this data at any time by clearing your browser's site data or local storage for this domain.
+### 4.1 Formularios de comentarios sobre páginas
 
----
+Estos formularios te permiten enviar comentarios sobre páginas específicas. Cuando envías comentarios mediante uno de estos formularios, recopilamos el mensaje que escribes, la página desde la que lo envías y, si decides proporcionarla, tu dirección de correo electrónico. Utilizamos esta información para leer y responder a tus comentarios, mejorar el Sitio y ponernos en contacto contigo si has facilitado una dirección de correo electrónico.
 
-## 8. Third-Party Links and Services
+Conservamos todos los comentarios enviados durante el tiempo que sea necesario para atenderlos y mejorar el Sitio.
 
-The Site contains links to external services including:
+### 4.2 Formulario de contacto
 
-- **Buy Me a Coffee** ([buymeacoffee.com](https://buymeacoffee.com)) - for voluntary financial support
-- **GitHub** ([github.com](https://github.com)) - for the open-source repository and issue tracker
-- **Forms made with Tally** - data collection forms (feedback, testimonials)
-- **App store links** - links to apps on the Apple App Store and Google Play Store
-- **Government and official websites** - such as the Sri Lanka ETA portal
-- **Other informational websites**
+Este formulario te permite ponerte en contacto directamente con nosotros. Cuando envías un mensaje a través del formulario de contacto, recopilamos el mensaje que escribes, tu dirección de correo electrónico y tu nombre completo. Utilizamos esta información para leer y responder a tu mensaje. Conservamos todos los mensajes enviados durante el tiempo que sea necesario para atender tu consulta y mantener un registro de la comunicación.
 
-Clicking any of these links takes you to an external site governed by its own privacy policy. The Site has no control over and accepts no responsibility for the data practices of external sites. The apps listed in the Apps section are not affiliated with the Site and are included solely on merit.
+### 4.3 Protección contra el spam y los usos abusivos (Cloudflare Turnstile)
 
----
+Para proteger los formularios integrados frente al spam y los usos abusivos automatizados, utilizamos Cloudflare Turnstile, un servicio proporcionado por Cloudflare, Inc. (https://www.cloudflare.com/). Turnstile solo se carga cuando interactúas con alguno de los formularios integrados. Si nunca utilizas estos formularios, no se establece ninguna conexión con Cloudflare para este fin.
 
-## 9. No Advertising or Affiliate Links
+Una vez cargado, Turnstile realiza una comprobación de verificación en tu navegador. Para llevarla a cabo, Cloudflare recibe información técnica, como tu dirección IP, las características de tu navegador y dispositivo, y señales de interacción. Utiliza esta información para determinar si la solicitud procede de una persona real. Cloudflare procesa estos datos de acuerdo con su propia política de privacidad (https://www.cloudflare.com/privacypolicy/). La base jurídica para utilizar Turnstile es nuestro interés legítimo en proteger el Sitio contra el spam y los usos abusivos.
 
-The Site displays no advertising and contains no affiliate links. No third-party advertising networks have access to the Site or its visitors.
+### 4.4 Tus derechos como usuario de los formularios
+
+Si has enviado datos a través de cualquiera de los formularios integrados mencionados anteriormente, tienes derecho a solicitar el acceso a tus datos personales, solicitar su rectificación o eliminación y retirar tu consentimiento en cualquier momento. Para ejercer cualquiera de estos derechos, ponte en contacto con nosotros en [contact@sri-guide.com](mailto:contact@sri-guide.com).
 
 ---
 
-## 10. Hosting
+## 5. Servicios de terceros
 
-The Site is currently hosted on [Vercel](https://vercel.com). Vercel may process server-level request logs (including IP addresses) as part of standard infrastructure operation. These logs are handled in accordance with [Vercel's privacy policy](https://vercel.com/legal/privacy-policy). Vercel analytics have been explicitly disabled on the Site.
+El Sitio utiliza determinados servicios de terceros para ofrecer funcionalidades y mejorar la experiencia de los usuarios.
+
+### 5.1 Conversor de divisas: ExchangeRate-API
+
+La herramienta de conversión de divisas del Sitio realiza solicitudes API desde el navegador del usuario a [ExchangeRate-API](https://www.exchangerate-api.com/) para obtener los tipos de cambio actuales.
+
+Estas solicitudes se realizan directamente desde tu navegador y, por tanto, incluyen metadatos estándar de la solicitud (por ejemplo, tu dirección IP), que son visibles para ExchangeRate-API. La herramienta no envía los datos introducidos en los formularios ni otros datos personales de la página.
+
+ExchangeRate-API puede registrar los metadatos de las solicitudes de acuerdo con sus propias políticas. Para obtener más información, consulta [los Términos y la Política de privacidad](https://www.exchangerate-api.com/terms) de ExchangeRate-API.
+
+### 5.2 Mapas y teselas cartográficas
+
+El Sitio utiliza [Leaflet](https://leafletjs.com/), una biblioteca de código abierto para la visualización de mapas, junto con las teselas cartográficas proporcionadas por [OpenStreetMap](https://www.openstreetmap.org/) y/o su infraestructura de distribución de teselas.
+
+Cuando se muestran las funciones de mapas, tu navegador puede solicitar teselas cartográficas a los servidores de OpenStreetMap. Estas solicitudes pueden incluir información técnica, como tu dirección IP, información del navegador y metadatos de las solicitudes necesarios para proporcionar el contenido cartográfico.
+
+Para obtener más información sobre OpenStreetMap y sus prácticas de tratamiento de datos, consulta [la información sobre privacidad de la Fundación OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).
+
+### 5.3 Envío de correos electrónicos y comunicaciones
+
+Utilizamos Resend (https://resend.com), un servicio de envío de correos electrónicos, para enviar y entregar mensajes desde el Sitio, incluidas respuestas a comentarios, confirmaciones de testimonios y otras comunicaciones.
+
+Resend procesa, en nuestro nombre, tu dirección de correo electrónico, el contenido de los mensajes y los metadatos de entrega (como las marcas de tiempo y el estado de entrega), de acuerdo con su [propia política de privacidad](https://resend.com/legal/privacy-policy).
+
+Puedes darte de baja de cualquier comunicación por correo electrónico en cualquier momento siguiendo las instrucciones incluidas en el mensaje o poniéndote directamente en contacto con nosotros.
+
+### 5.4 Proveedores de servicios y transferencias internacionales
+
+Los proveedores de servicios pueden estar ubicados fuera de tu país de residencia. Al utilizar el Sitio, reconoces y aceptas que tus datos puedan transferirse a países que pueden tener leyes de protección de datos diferentes a las de tu país.
+
+Adoptamos las medidas adecuadas para garantizar que tus datos se traten de forma segura y de conformidad con las leyes de privacidad aplicables. No vendemos tu información personal a terceros. Únicamente compartimos tus datos con proveedores de servicios cuando es necesario para prestar los servicios descritos en esta política.
+
+## 6. Audio: Grabaciones de Google TTS
+
+Algunas páginas del Sitio incluyen pronunciaciones en audio de frases en cingalés. Estos archivos de audio son grabaciones MP3 pregrabadas que utilizan el servicio Google TTS y están almacenadas directamente en el Sitio.
+
+Durante la reproducción no se realizan llamadas a ninguna API de Google ni a servicios externos. Cuando interactúas con estas grabaciones de audio, no se transmite ningún dato a Google.
 
 ---
 
-## 11. Children's Privacy
+## 7. Aplicación web progresiva y almacenamiento local
 
-The Site is not directed at children under the age of 16 and does not knowingly collect personal data from children under 16; if we become aware that we have collected personal data from someone under 16, we will delete it promptly.
+El Sitio se puede instalar como una aplicación web progresiva (PWA) y está configurado para recibir actualizaciones automáticas. Esto significa que la aplicación puede descargar periódicamente recursos actualizados (como el service worker, archivos JavaScript y otros recursos, incluidas imágenes) en segundo plano, para mantenerse actualizada sin necesidad de realizar ninguna acción manual.
 
----
+Algunas funciones, como las listas de equipaje, guardan su estado mediante el `localStorage` de tu navegador. Estos datos se almacenan **únicamente en tu dispositivo**, dentro de tu propio navegador. Nunca se transmiten a los servidores del Sitio ni a terceros.
 
-## 12. Changes to This Policy
-
-This policy may be updated from time to time. The "last updated" date at the top of this page will reflect any changes. Continued use of the Site after an update constitutes acceptance of the revised policy.
+Puedes eliminar estos datos en cualquier momento borrando los datos del sitio o el almacenamiento local de este dominio desde la configuración de tu navegador.
 
 ---
 
-## 13. Contact
+## 8. Enlaces y servicios externos
 
-For any privacy-related questions or requests, contact:
+El Sitio contiene enlaces a servicios externos, incluidos:
+
+- **Buy Me a Coffee** ([buymeacoffee.com](https://buymeacoffee.com)) - para apoyo financiero voluntario
+- **GitHub** ([github.com](https://github.com)) - para el repositorio de código abierto y el sistema de seguimiento de incidencias
+- **Formularios creados con Tally** - formularios de recopilación de datos (comentarios, testimonios)
+- **Enlaces a la tienda de aplicaciones** - enlaces a aplicaciones en la Apple App Store y la Google Play Store
+- **Sitios web gubernamentales y oficiales** - como el portal de la ETA de Sri Lanka
+- **Otros sitios web informativos**
+
+Al hacer clic en cualquiera de estos enlaces, accederás a un sitio externo que se rige por su propia política de privacidad. El Sitio no tiene control sobre las prácticas de manejo de datos de sitios externos ni asume responsabilidad alguna al respecto.
+
+Las aplicaciones que aparecen en la sección de aplicaciones no están afiliadas al sitio y se incluyen exclusivamente por sus propios méritos.
+
+---
+
+## 9. Sin publicidad ni enlaces de afiliados
+
+El Sitio no muestra publicidad ni contiene enlaces de afiliados. Ninguna red publicitaria de terceros tiene acceso al Sitio ni a sus visitantes.
+
+---
+
+## 10. Alojamiento web
+
+Actualmente, el Sitio está alojado en [Vercel](https://vercel.com). Como parte del funcionamiento habitual de su infraestructura, Vercel puede procesar registros de solicitudes a nivel de servidor (incluidas las direcciones IP). Estos registros se gestionan de acuerdo con [la política de privacidad de Vercel](https://vercel.com/legal/privacy-policy).
+
+Las herramientas de analítica de Vercel están expresamente desactivadas en el Sitio.
+
+---
+
+## 11. Privacidad de los menores
+
+El Sitio no está dirigido a menores de 16 años y no recopila deliberadamente datos personales de menores de dicha edad. Si tenemos conocimiento de que hemos recopilado datos personales de una persona menor de 16 años, los eliminaremos sin demora.
+
+---
+
+## 12. Modificaciones de esta política
+
+Esta política puede actualizarse periódicamente. La fecha de «última actualización» que aparece en la parte superior de esta página reflejará cualquier modificación.
+
+El uso continuado del Sitio después de una actualización implica la aceptación de la política revisada.
+
+---
+
+## 13. Contacto
+
+Para cualquier pregunta o solicitud relacionada con la privacidad, contacta con:
 
 📧 [contact@sri-guide.com](mailto:contact@sri-guide.com)
+
+<hr/>
+
+:::note
+En caso de discrepancia entre la versión en inglés de este documento y cualquier traducción, prevalecerá la versión en inglés.
+:::

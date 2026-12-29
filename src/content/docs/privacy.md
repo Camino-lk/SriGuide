@@ -7,7 +7,7 @@ author:
   url: https://github.com/Dilshan-H
 ---
 
-_Last updated: 2026.10.16_
+_Last updated: 2026.12.29_
 
 This privacy policy explains what data is collected when you use SriGuide (the "Site"), how it is used, and which third-party services are involved. The Site is operated as an open-source project, initiated under 'Camino', an online startup foundation focused on tourism sector in Sri Lanka and is not a commercial entity.
 
@@ -38,6 +38,7 @@ What Simple Analytics does **not** collect:
 Simple Analytics is based in the EU, processes all data within the EU, and is fully compliant with the GDPR, ePrivacy Directive, the UK GDPR, and the PECT. No cookie consent banner is required for Simple Analytics because no personal data is processed. For more information, see [Simple Analytics' privacy documentation](https://docs.simpleanalytics.com/introduction-to-legal).
 
 The data retained is limited to a 30-day rolling window and traffic data older than 30 days will be automatically deleted from their servers.
+
 The Site respects the Do Not Track (DNT) browser setting. Visitors with DNT enabled are excluded from analytics entirely.
 
 ---
@@ -53,6 +54,7 @@ We retain shared data such as approved testimonials and associated photos on the
 ### 3.1 Feedback Form
 
 The feedback form collects your ratings and any written feedback you choose to provide. You may also be asked what best describes your relationship to Sri Lanka (e.g. visitor, local, planning a trip) — this helps us better understand and act on your feedback.
+
 Providing an email address is entirely optional and only used to respond to your message directly. If you do not provide an email, no identifying information is collected.
 
 ### 3.2 Testimonial Form
@@ -88,6 +90,7 @@ The Site also includes embedded forms that are directly integrated into the page
 ### 4.1 Page Feedback Forms
 
 These forms allow you to provide feedback on specific pages. When you submit feedback through a page feedback form, we collect the message you write, the page you submitted it from, and, if you provide it, your email address. We use this to read and respond to feedback, to improve the Site, and to contact you if you have provided an email address.
+
 We keep all submitted feedback for as long as necessary to address the feedback and improve the Site.
 
 ### 4.2 Contact Form
@@ -112,11 +115,15 @@ The Site uses certain third-party services to provide functionality and improve 
 
 ### 5.1 Currency Converter: ExchangeRate-API
 
-The currency converter tool on the Site makes client-side API calls to [ExchangeRate-API](https://www.exchangerate-api.com/) to fetch current exchange rates. These requests are originated directly from your browser and therefore include standard request metadata (for example, your IP address) visible to ExchangeRate-API; the tool does not send form inputs or other personal data from the page. ExchangeRate-API may log request metadata according to its policies. Please refer ExchangeRate-API's [Terms & Privacy Policy](https://www.exchangerate-api.com/terms) for more information.
+The currency converter tool on the Site makes client-side API calls to [ExchangeRate-API](https://www.exchangerate-api.com/) to fetch current exchange rates.
+
+These requests are originated directly from your browser and therefore include standard request metadata (for example, your IP address) visible to ExchangeRate-API; the tool does not send form inputs or other personal data from the page.
+
+ExchangeRate-API may log request metadata according to its policies. Please refer ExchangeRate-API's [Terms & Privacy Policy](https://www.exchangerate-api.com/terms) for more information.
 
 ### 5.2 Maps and Mapping Tiles
 
-The Site uses Leaflet, an open-source mapping library, together with map tiles provided by OpenStreetMap and/or its tile infrastructure.
+The Site uses [Leaflet](https://leafletjs.com/), an open-source mapping library, together with map tiles provided by [OpenStreetMap](https://www.openstreetmap.org/) and/or its tile infrastructure.
 
 When map features are displayed, your browser may request map tiles from OpenStreetMap servers. These requests may include technical information such as your IP address, browser information, and request metadata necessary to deliver map content.
 
@@ -124,15 +131,23 @@ For more information about OpenStreetMap and its data practices, please refer to
 
 ### 5.3 Email Delivery and Communication
 
-We use Resend (https://resend.com), an email delivery service, to send and deliver emails from the Site, including feedback responses, testimonial confirmations, and other communications. Resend processes your email address, the content of messages, and delivery metadata (such as timestamps and delivery status) on our behalf, under its privacy policy (https://resend.com/legal/privacy-policy). You can unsubscribe from any email communications at any time by following the instructions in the email or contacting us directly.
+We use Resend (https://resend.com), an email delivery service, to send and deliver emails from the Site, including feedback responses, testimonial confirmations, and other communications.
+
+Resend processes your email address, the content of messages, and delivery metadata (such as timestamps and delivery status) on our behalf, under its privacy policy (https://resend.com/legal/privacy-policy).
+
+You can unsubscribe from any email communications at any time by following the instructions in the email or contacting us directly.
 
 ### 5.4 Service Providers and International Transfers
 
-Service providers may be located outside your country of residence. By using the Site, you acknowledge and consent to the transfer of your data to countries that may have different data protection laws than your own. We take appropriate measures to ensure that your data is handled securely and in accordance with applicable privacy laws. We do not sell your personal information to third parties. We only share your data with service providers as necessary to provide the services described in this policy.
+Service providers may be located outside your country of residence. By using the Site, you acknowledge and consent to the transfer of your data to countries that may have different data protection laws than your own.
+
+We take appropriate measures to ensure that your data is handled securely and in accordance with applicable privacy laws. We do not sell your personal information to third parties. We only share your data with service providers as necessary to provide the services described in this policy.
 
 ## 6. Audio: Google TTS Recordings
 
-Some pages on the Site include audio pronunciations of Sinhala phrases. These audio files are pre-recorded MP3s, utilizing Google TTS service and stored directly on the Site. No API calls are made to Google or any external service during playback. No data is transmitted to Google when you interact with those audio recordings.
+Some pages on the Site include audio pronunciations of Sinhala phrases. These audio files are pre-recorded MP3s, utilizing Google TTS service and stored directly on the Site.
+
+No API calls are made to Google or any external service during playback. No data is transmitted to Google when you interact with those audio recordings.
 
 ---
 
@@ -140,7 +155,9 @@ Some pages on the Site include audio pronunciations of Sinhala phrases. These au
 
 The Site is installable as a Progressive Web App (PWA) and configured with automatic updates. This means the app may periodically download updated resources (service worker, JavaScript, other assets such as images) in the background to keep the app current without requiring manual action.
 
-Certain features, such as packing checklists save their state using your browser's `localStorage`. This data is stored **only on your device** in your own browser. It is never transmitted to the Site's servers or any third party. You can clear this data at any time by clearing your browser's site data or local storage for this domain.
+Certain features, such as packing checklists save their state using your browser's `localStorage`. This data is stored **only on your device** in your own browser. It is never transmitted to the Site's servers or any third party.
+
+You can clear this data at any time by clearing your browser's site data or local storage for this domain.
 
 ---
 
@@ -155,7 +172,9 @@ The Site contains links to external services including:
 - **Government and official websites** - such as the Sri Lanka ETA portal
 - **Other informational websites**
 
-Clicking any of these links takes you to an external site governed by its own privacy policy. The Site has no control over and accepts no responsibility for the data practices of external sites. The apps listed in the Apps section are not affiliated with the Site and are included solely on merit.
+Clicking any of these links takes you to an external site governed by its own privacy policy. The Site has no control over and accepts no responsibility for the data practices of external sites.
+
+The apps listed in the Apps section are not affiliated with the Site and are included solely on merit.
 
 ---
 
@@ -167,7 +186,9 @@ The Site displays no advertising and contains no affiliate links. No third-party
 
 ## 10. Hosting
 
-The Site is currently hosted on [Vercel](https://vercel.com). Vercel may process server-level request logs (including IP addresses) as part of standard infrastructure operation. These logs are handled in accordance with [Vercel's privacy policy](https://vercel.com/legal/privacy-policy). Vercel analytics have been explicitly disabled on the Site.
+The Site is currently hosted on [Vercel](https://vercel.com). Vercel may process server-level request logs (including IP addresses) as part of standard infrastructure operation. These logs are handled in accordance with [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
+
+Vercel analytics have been explicitly disabled on the Site.
 
 ---
 
@@ -179,7 +200,9 @@ The Site is not directed at children under the age of 16 and does not knowingly 
 
 ## 12. Changes to This Policy
 
-This policy may be updated from time to time. The "last updated" date at the top of this page will reflect any changes. Continued use of the Site after an update constitutes acceptance of the revised policy.
+This policy may be updated from time to time. The "last updated" date at the top of this page will reflect any changes.
+
+Continued use of the Site after an update constitutes acceptance of the revised policy.
 
 ---
 
@@ -188,3 +211,9 @@ This policy may be updated from time to time. The "last updated" date at the top
 For any privacy-related questions or requests, contact:
 
 📧 [contact@sri-guide.com](mailto:contact@sri-guide.com)
+
+<hr/>
+
+:::note
+In the event of any discrepancy between the English version of this document and any translation, the English version shall prevail.
+:::
