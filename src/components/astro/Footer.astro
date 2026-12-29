@@ -1,16 +1,20 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
 import DefaultFooter from "@astrojs/starlight/components/Footer.astro";
+
+const locale = Astro.currentLocale ?? "en";
 ---
 
 <DefaultFooter {...Astro.props} />
 
 <div class="custom-footer">
   <div class="footer-links">
-    <a href="/about">About</a>
-    <a href="/contact">Contact</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
+    <a href={getRelativeLocaleUrl(locale, "about")}>About</a>
+    <a href={getRelativeLocaleUrl(locale, "contact")}>Contact</a>
+    <a href={getRelativeLocaleUrl(locale, "privacy")}>Privacy</a>
+    <a href={getRelativeLocaleUrl(locale, "terms")}>Terms</a>
   </div>
+
   <p class="footer-description">
     <span>© 2026 SriGuide - Free & Open Source</span>
     <div class="footer-lower">
