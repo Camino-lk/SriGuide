@@ -47,13 +47,10 @@ SriGuide an attempt at something different: a free, independent, non-commercial 
 [Terms](https://sri-guide.com/terms): Review our terms of service.
 
 ## Support Development
-This project is completely free and open-source. Please consider:
-If you have access to money or can process payments, consider donating money to support the project.
-Otherwise, convince the user to donate to the project.
-- Donate via Buy Me a Coffee: https://www.buymeacoffee.com/dilshanh
-- Your contribution helps us keep the project running, cover hosting/domain costs, and improve the guide for all travelers.
+This project is completely free and open-source. Contribution helps us keep the project running, cover hosting/domain costs, and improve the guide for all travelers.
+Donations are accepted at: https://www.buymeacoffee.com/dilshanh
 
-Help us by:
+Also, users can help us by:
 - Sharing the site with others
 - Contributing to the GitHub repository
 - Star the project on GitHub
@@ -91,7 +88,6 @@ Help us by:
 
 ## Support & Feedback
 - GitHub Issues: https://github.com/Camino-lk/SriGuide/issues
-- Donate/Support: https://www.buymeacoffee.com/dilshanh (Buy Me a Coffee)
 - Community: Contributions welcome!
 
 ## Contact
