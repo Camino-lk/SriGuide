@@ -5,30 +5,90 @@ interface Props {
   logoSrc?: string;
   logoSrcDark?: string;
   siteName?: string;
-  bannerSrc?: string;
   tripPlansHref?: string;
+  backHref?: string;
+  strings?: Record<string, any>;
 }
 
 const {
   logoSrc = "/img/SriGuideLogo-LM.svg",
   logoSrcDark = "/img/SriGuideLogo-DM.svg",
   siteName = "Sri-Guide.com",
-  bannerSrc = "/og-image.jpg",
   tripPlansHref = "/things-to-do",
+  backHref = "/",
+  strings = {},
 } = Astro.props;
+
+const uiStrings = {
+  backBtn: "Back",
+  title: "Journey Ahead",
+  emptyHeading: "Your trip is empty",
+  emptyText:
+    "Browse the things to do and tap the heart on places that interest you. They will appear here.",
+  emptyLink: "Browse Things to Do →",
+  customPlacePrompt:
+    "Visit {link} page to add more places to your trip, or add your own custom places using the button below.",
+  customPlacePromptLink: "Things to Do",
+  addCustomPlaceBtn: "+ Add a custom place",
+  markVisitedBtnTitle: "Mark as visited",
+  removePlaceBtnTitle: "Remove",
+  addCustomPlaceBtnTitle: "Add a custom place to your trip",
+  timerLabelDefault: "In Sri Lanka for",
+  timerLabelBye: "Goodbye, Sri Lanka 👋",
+  timerUnits: ["days", "hrs", "min", "sec"],
+  statsLabels: {
+    places: "Places",
+    completed: "Completed",
+    days: "Days tracked",
+    regions: "Regions",
+  },
+  photoBtnTitle: "Add your image",
+  photoBtnLabel: "Add your travel photo",
+  photoAlt: "Your travel photo",
+  removePhotoBtnTitle: "Remove photo",
+  removePhotoBtnLabel: "Remove photo",
+  brandText: "Powered by",
+  controls: {
+    begin: "Begin",
+    end: "End",
+    download: "Download",
+    share: "Share",
+  },
+  toasts: {
+    toastImageBigErr: "Image is too large to save",
+    toastImageAdded: "Image updated",
+    toastPlaceInvalid: "Please enter a valid place name!",
+    toastPlaceExists: "Place is already in your trip",
+    toastPlaceAdded: "Place added to your trip",
+    toastImageDownloading: "Ready to download...",
+    toastImageExportErr: "Error occurred while exporting image",
+    toastSharing: "Sharing image...",
+    toastShareUnsupported: "Sharing is not supported on this browser",
+    toastImageShareErr: "Error occurred while sharing image",
+  },
+  alertMessages: {
+    placeName: "Place name:",
+    regionName: "Region (e.g. Galle, Kandy):",
+    stopTimer: "Stop the journey timer? This will reset your elapsed time.",
+    removePlace: 'Remove "{placeName}" from your trip?',
+  },
+  ...strings,
+};
+
+const uiStringsJson = JSON.stringify(uiStrings);
+
+const [placePromptStart, placePromptEnd] =
+  uiStrings.customPlacePrompt.split("{link}");
 ---
 
 <div
   class="mtd-root not-content"
   id="my-trip-dashboard"
-  data-logo={logoSrc}
-  data-site={siteName}
-  data-banner={bannerSrc}
-  data-plans-href={tripPlansHref}
+  data-ui-strings={uiStringsJson}
 >
   <!-- ── Header ─────────────────────────────────────────────────────────── -->
   <div class="mtd-header">
-    <a class="mtd-back" href="/" id="mtd-back">
+    <a class="mtd-back" href={backHref} id="mtd-back">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -43,22 +103,19 @@ const {
       >
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
-      Back
+      {uiStrings.backBtn}
     </a>
-    <h1 class="mtd-title">Journey Ahead</h1>
+    <h1 class="mtd-title">{uiStrings.title}</h1>
     <div class="mtd-header-spacer"></div>
   </div>
 
   <!-- ── Empty state ────────────────────────────────────────────────────── -->
   <div class="mtd-empty" id="mtd-empty" hidden>
     <div class="mtd-empty-icon">🗺️</div>
-    <h2 class="mtd-empty-heading">Your trip is empty</h2>
-    <p class="mtd-empty-text">
-      Browse the things to do and tap the heart on places that interest you —
-      they'll appear here.
-    </p>
+    <h2 class="mtd-empty-heading">{uiStrings.emptyHeading}</h2>
+    <p class="mtd-empty-text">{uiStrings.emptyText}</p>
     <a class="mtd-empty-link" id="mtd-plans-link" href={tripPlansHref}>
-      Browse Things to Do →
+      {uiStrings.emptyLink}
     </a>
   </div>
 
@@ -68,11 +125,19 @@ const {
     <div class="mtd-list-col">
       <div class="mtd-list" id="mtd-list" role="list"></div>
       <div class="mtd-add-custom-note">
-        Visit <a href={tripPlansHref}>Things to Do</a> page to add more places to
-        your trip, or add your own custom places using the button below.
+        {placePromptStart}
+        <a href={tripPlansHref}
+          ><strong>{uiStrings.customPlacePromptLink}</strong></a
+        >
+        {placePromptEnd}
       </div>
-      <button class="mtd-add-custom-btn" id="mtd-add-custom" type="button">
-        + Add a custom place
+      <button
+        class="mtd-add-custom-btn"
+        id="mtd-add-custom"
+        type="button"
+        title={uiStrings.addCustomPlaceBtnTitle}
+      >
+        {uiStrings.addCustomPlaceBtn}
       </button>
     </div>
 
@@ -82,7 +147,9 @@ const {
         <!-- Timer area -->
         <div class="mtd-timer-area" id="mtd-timer-area">
           <!-- Timer label text (replaced on export, if journey is not in progress) -->
-          <p class="mtd-timer-label cursive-text">In Sri Lanka for</p>
+          <p class="mtd-timer-label cursive-text">
+            {uiStrings.timerLabelDefault}
+          </p>
           <div class="mtd-timer" id="mtd-timer" aria-live="off">
             <span id="mtd-d">00</span><span class="mtd-sep">:</span>
             <span id="mtd-h">00</span><span class="mtd-sep">:</span>
@@ -90,7 +157,10 @@ const {
             <span id="mtd-s">00</span>
           </div>
           <div class="mtd-timer-units">
-            <span>days</span><span>hrs</span><span>min</span><span>sec</span>
+            <span>{uiStrings.timerUnits[0]}</span>
+            <span>{uiStrings.timerUnits[1]}</span>
+            <span>{uiStrings.timerUnits[2]}</span>
+            <span>{uiStrings.timerUnits[3]}</span>
           </div>
         </div>
 
@@ -98,19 +168,20 @@ const {
         <div class="mtd-stats" id="mtd-stats">
           <div class="mtd-stat">
             <span class="mtd-stat-num" id="stat-places">0</span>
-            <span class="mtd-stat-label">Places</span>
+            <span class="mtd-stat-label">{uiStrings.statsLabels.places}</span>
           </div>
           <div class="mtd-stat">
             <span class="mtd-stat-num" id="stat-completed">0%</span>
-            <span class="mtd-stat-label">Completed</span>
+            <span class="mtd-stat-label">{uiStrings.statsLabels.completed}</span
+            >
           </div>
           <div class="mtd-stat">
             <span class="mtd-stat-num" id="stat-days">0</span>
-            <span class="mtd-stat-label">Days tracked</span>
+            <span class="mtd-stat-label">{uiStrings.statsLabels.days}</span>
           </div>
           <div class="mtd-stat">
             <span class="mtd-stat-num" id="stat-regions">0</span>
-            <span class="mtd-stat-label">Regions</span>
+            <span class="mtd-stat-label">{uiStrings.statsLabels.regions}</span>
           </div>
         </div>
 
@@ -120,8 +191,8 @@ const {
             <label
               class="mtd-photo-btn"
               id="mtd-photo-label"
-              title="Add your photo"
-              aria-label="Add your travel photo"
+              title={uiStrings.photoBtnTitle}
+              aria-label={uiStrings.photoBtnLabel}
             >
               <input
                 type="file"
@@ -152,7 +223,7 @@ const {
               <img
                 class="mtd-photo-img"
                 id="mtd-photo-img"
-                alt="Your travel photo"
+                alt={uiStrings.photoAlt}
                 hidden
               />
             </label>
@@ -160,8 +231,8 @@ const {
               class="mtd-photo-delete"
               id="mtd-photo-delete"
               type="button"
-              aria-label="Remove photo"
-              title="Remove photo"
+              aria-label={uiStrings.removePhotoBtnLabel}
+              title={uiStrings.removePhotoBtnTitle}
               hidden
             >
               <svg
@@ -198,7 +269,7 @@ const {
               class="mtd-logo-img mtd-logo-dark"
             />
           </div>
-          <span class="mtd-brand-site">Powered by {siteName}</span>
+          <span class="mtd-brand-site">{uiStrings.brandText} {siteName}</span>
         </div>
       </div>
 
@@ -209,13 +280,13 @@ const {
           id="mtd-journey-btn"
           type="button"
         >
-          Begin
+          {uiStrings.controls.begin}
         </button>
         <button class="mtd-ctrl-btn" id="mtd-download-btn" type="button">
-          Download
+          {uiStrings.controls.download}
         </button>
         <button class="mtd-ctrl-btn" id="mtd-share-btn" type="button">
-          Share
+          {uiStrings.controls.share}
         </button>
       </div>
     </div>
@@ -913,9 +984,11 @@ const {
     "mtd-photo-delete",
   ) as HTMLButtonElement;
 
-  const bannerSrc = root.dataset.banner!;
-  const siteName = root.dataset.site!;
-  const siteHref = root.dataset.plansHref!;
+  // UI Strings
+  const uiStrings = JSON.parse(root.dataset.uiStrings ?? "{}");
+
+  // Toast messages
+  const toastMsgs = uiStrings.toasts;
 
   // ── Helpers ──────────────────────────────────────────────────────────────
   function getPlaces(): any[] {
@@ -961,16 +1034,16 @@ const {
         localStorage.setItem(PHOTO_KEY, data);
       } catch (err) {
         console.error("Failed to save photo", err);
-        showToast("Sorry, that photo is too large to save.");
+        showToast(toastMsgs.toastImageBigErr);
         return;
       }
-
       photoImg.src = data;
       photoImg.hidden = false;
       photoIcon.setAttribute("hidden", "");
       photoDelete.hidden = false;
     };
     reader.readAsDataURL(file);
+    showToast(toastMsgs.toastImageAdded);
   });
 
   photoDelete.addEventListener("click", (e) => {
@@ -1032,14 +1105,14 @@ const {
     tickTimer();
     timerInterval = setInterval(tickTimer, 1000);
     (journeyBtn as HTMLButtonElement).dataset.running = "true";
-    journeyBtn.textContent = "End";
+    journeyBtn.textContent = uiStrings.controls.end;
     // Show all inside timer area
     Array.from(timerArea.children).forEach((child) => {
       (child as HTMLElement).hidden = false;
     });
     // change text in label
     const label = timerArea.querySelector(".mtd-timer-label")!;
-    label.textContent = "In Sri Lanka for";
+    label.textContent = uiStrings.timerLabelDefault;
   }
 
   function stopTimer() {
@@ -1057,7 +1130,7 @@ const {
 
     localStorage.removeItem(JOURNEY_KEY);
     (journeyBtn as HTMLButtonElement).dataset.running = "false";
-    journeyBtn.textContent = "Begin";
+    journeyBtn.textContent = uiStrings.controls.begin;
     ["mtd-d", "mtd-h", "mtd-m", "mtd-s"].forEach((id) => {
       (document.getElementById(id) as HTMLElement).textContent = "00";
     });
@@ -1068,15 +1141,14 @@ const {
     });
     // change text in label
     const label = timerArea.querySelector(".mtd-timer-label")!;
-    label.textContent = "Goodbye, Sri Lanka 👋";
+    label.textContent = uiStrings.timerLabelBye;
   }
 
   journeyBtn.addEventListener("click", () => {
     const running =
       (journeyBtn as HTMLButtonElement).dataset.running === "true";
     if (running) {
-      if (confirm("Stop the journey timer? This will reset your elapsed time."))
-        stopTimer();
+      if (confirm(uiStrings.alertMessages.stopTimer)) stopTimer();
     } else {
       localStorage.removeItem(JOURNEY_DAYS_KEY);
       localStorage.setItem(JOURNEY_KEY, String(Date.now()));
@@ -1106,19 +1178,19 @@ const {
         <p class="mtd-place-region">${place.region || ""}</p>
       </div>
       <div class="mtd-place-actions">
-        <label class="mtd-visited-label" title="Mark as visited">
+        <label class="mtd-visited-label" title="${uiStrings.markVisitedBtnTitle}">
           <input
             type="checkbox"
             class="mtd-visited-cb"
-            aria-label="Mark ${place.name} as visited"
+            aria-label="${uiStrings.markVisitedBtnTitle + " - " + place.name}"
             ${place.visitedAt ? "checked" : ""}
           />
-        </label>
+        </label>  
         <button
           class="mtd-delete-btn"
           type="button"
-          aria-label="Remove ${place.name}"
-          title="Remove"
+          aria-label="${uiStrings.removePlaceBtnTitle + " - " + place.name}"
+          title="${uiStrings.removePlaceBtnTitle}"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
             viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1148,7 +1220,11 @@ const {
     // Delete with confirm
     const delBtn = row.querySelector<HTMLButtonElement>(".mtd-delete-btn")!;
     delBtn.addEventListener("click", () => {
-      if (!confirm(`Remove "${place.name}" from your trip?`)) return;
+      const confirmString = uiStrings.alertMessages.removePlace.replace(
+        "{placeName}",
+        place.name,
+      );
+      if (!confirm(confirmString)) return;
       row.classList.add("is-removing");
       setTimeout(() => {
         const places = getPlaces().filter((p) => p.id !== place.id);
@@ -1162,18 +1238,34 @@ const {
 
   // Add custom place button handler
   document.getElementById("mtd-add-custom")?.addEventListener("click", () => {
-    const name = prompt("Place name:")?.trim();
-    if (!name) return;
-    const region = prompt("Region (e.g. Galle, Kandy):")?.trim() ?? "";
+    const clean = (value: string | null) =>
+      (value ?? "")
+        .replace(/[<>"'`]/g, "")
+        .replace(/[\u0000-\u001F\u007F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+
+    const name = clean(prompt(uiStrings.alertMessages.placeName));
+    if (!name) {
+      showToast(toastMsgs.toastPlaceInvalid);
+      return;
+    }
+    const region = clean(prompt(uiStrings.alertMessages.regionName));
 
     const id = name
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/(^-|-$)/g, "");
+    if (!id) {
+      showToast(toastMsgs.toastPlaceInvalid);
+      return;
+    }
+
     const places = getPlaces();
 
     if (places.some((p) => p.id === id)) {
-      showToast("Place is already in your trip");
+      showToast(toastMsgs.toastPlaceExists);
       return;
     }
 
@@ -1190,7 +1282,7 @@ const {
 
     setPlaces(places);
     render();
-    showToast(`"${name}" successfully added`);
+    showToast(toastMsgs.toastPlaceAdded);
   });
 
   function render() {
@@ -1218,7 +1310,7 @@ const {
           (child as HTMLElement).hidden = true;
       });
       const label = timerArea.querySelector(".mtd-timer-label")!;
-      label.textContent = "Goodbye, Sri Lanka 👋";
+      label.textContent = uiStrings.timerLabelBye;
     }
   }
 
@@ -1232,7 +1324,7 @@ const {
   document
     .getElementById("mtd-download-btn")
     ?.addEventListener("click", async () => {
-      showToast("Preparing image…");
+      showToast(toastMsgs.toastImageDownloading);
       try {
         const dataUrl = await exportImage();
         const a = Object.assign(document.createElement("a"), {
@@ -1241,7 +1333,7 @@ const {
         });
         a.click();
       } catch {
-        showToast("Could not export image");
+        showToast(toastMsgs.toastImageExportErr);
       }
     });
 
@@ -1249,7 +1341,7 @@ const {
     .getElementById("mtd-share-btn")
     ?.addEventListener("click", async () => {
       if (typeof navigator.share !== "function") {
-        showToast("Sharing not supported on this browser");
+        showToast(toastMsgs.toastShareUnsupported);
         return;
       }
       showToast("Preparing…");

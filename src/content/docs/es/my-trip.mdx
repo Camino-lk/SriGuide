@@ -1,5 +1,5 @@
 ---
-title: Planificar viaje a Sri Lanka - Itinerarios y Tips
+title: Mi viaje por Sri Lanka - Panel
 template: splash
 description: Organiza tu viaje a Sri Lanka - guarda lugares por visitar, usa un cronómetro en vivo, mira tus estadísticas al marcar sitios y comparte tu progreso como imagen.
 datePublished: 2026-07-11
@@ -11,4 +11,62 @@ articleImage: /img/guides/og-images/es/my-trip.jpg
 
 import MyTripDashboard from "../../../components/Guides/MyTripDashboard.astro";
 
-<MyTripDashboard />
+<MyTripDashboard
+  tripPlansHref="/es/things-to-do"
+  backHref="/es"
+  strings={{
+    backBtn: "Volver",
+    title: "Tu aventura en Sri Lanka",
+    emptyHeading: "Tu viaje está vacío",
+    emptyText:
+      "Explora las actividades y toca el corazón de los lugares que te interesen. Aparecerán aquí.",
+    emptyLink: "Explorar actividades →",
+    customPlacePrompt:
+      "Visita la página {link} para añadir más lugares a tu viaje, o añade tus propios lugares personalizados con el botón de abajo.",
+    customPlacePromptLink: "Qué hacer",
+    addCustomPlaceBtn: "+ Añadir un lugar personalizado",
+    markVisitedBtnTitle: "Marcar como visitado",
+    removePlaceBtnTitle: "Eliminar",
+    addCustomPlaceBtnTitle: "Añadir un lugar personalizado a tu viaje",
+    timerLabelDefault: "Tiempo en Sri Lanka",
+    timerLabelBye: "Adiós, Sri Lanka 👋",
+    timerUnits: ["días", "h", "min", "s"],
+    statsLabels: {
+      places: "Lugares",
+      completed: "Completados",
+      days: "Días registrados",
+      regions: "Regiones",
+    },
+    photoBtnTitle: "Añadir tu imagen",
+    photoBtnLabel: "Añadir tu foto del viaje",
+    photoAlt: "Tu foto del viaje",
+    removePhotoBtnTitle: "Quitar foto",
+    removePhotoBtnLabel: "Quitar foto",
+    brandText: "Desarrollado por",
+    controls: {
+      begin: "Iniciar",
+      end: "Finalizar",
+      download: "Descargar",
+      share: "Compartir",
+    },
+    toasts: {
+      toastImageBigErr: "La imagen es demasiado grande para guardarla",
+      toastImageAdded: "Imagen actualizada",
+      toastPlaceInvalid: "¡No es un nombre de lugar válido!",
+      toastPlaceExists: "Este lugar ya está en tu viaje",
+      toastPlaceAdded: "Lugar añadido a tu viaje",
+      toastImageDownloading: "Preparando la descarga...",
+      toastImageExportErr: "Se produjo un error al exportar la imagen",
+      toastSharing: "Compartiendo imagen...",
+      toastShareUnsupported: "No se puede compartir desde este navegador",
+      toastImageShareErr: "Se produjo un error al compartir la imagen",
+    },
+    alertMessages: {
+      placeName: "Nombre del lugar:",
+      regionName: "Región (por ejemplo, Galle, Kandy):",
+      stopTimer:
+        "¿Detener el temporizador del viaje? Se restablecerá el tiempo transcurrido.",
+      removePlace: '¿Eliminar "{placeName}" de tu viaje?',
+    },
+  }}
+/>
